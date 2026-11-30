@@ -4,6 +4,7 @@ import logoHsinPr from "@/assets/logo-hsin-pr-new.png";
 import logoLaPetiteElli from "@/assets/logo-la-petite-elli-new.png";
 import logoBluluma from "@/assets/logo-bluluma-new.png";
 import logoCloudNine from "@/assets/logo-cloud-nine-new.png";
+import logoShinya from "@/assets/logo-shinya-new.png";
 
 export interface Company {
   id: string;
@@ -256,6 +257,50 @@ const companiesData: Company[] = [
     external: "https://bluluma.com",
   },
   {
+    id: "shinya",
+    nameEn: "Shinya AI & Digital Solutions",
+    nameZh: "欣耀智能科技",
+    taglineEn: "Your Business Runs. Now It Can Run Itself.",
+    taglineZh: "公司在運轉，現在它能自己跑。",
+    descEn: "Custom AI automation for established business owners, with websites, branding and marketing as add-on services.",
+    descZh: "為企業老闆打造的客製化 AI 自動化，並提供網站、品牌與行銷等加購服務。",
+    categoryEn: "Technology",
+    categoryZh: "科技",
+    industryEn: "AI Automation & Digital Solutions",
+    industryZh: "AI 自動化與數位解決方案",
+    location: "Vancouver, Canada",
+    overviewEn: "Shinya AI & Digital Solutions is the group's AI automation company, building systems around the way a business already works so follow-ups, scheduling, replies and reports get done without the owner.",
+    overviewZh: "欣耀智能科技是集團的 AI 自動化公司，依照企業現有的運作方式打造系統，讓客戶跟進、排程、回覆與報表不需老闆親自處理也能完成。",
+    detailEn: [
+      "Shinya works with established business owners who have outgrown doing everything themselves. Each engagement starts by mapping how the company actually operates, then designs and connects AI systems around the tools the team already uses.",
+      "Beyond automation, Shinya also offers websites, SEO and AI search, social media, advertising and branding as add-on services, so a company can grow its systems and its presence with one team. A dedicated One-Person Company program supports founders who want to grow without hiring first.",
+    ],
+    detailZh: [
+      "欣耀服務已經忙不過來的企業老闆。每次合作都從了解公司實際的運作方式開始，再圍繞團隊已經在用的工具，設計並串接 AI 系統。",
+      "除了自動化，欣耀也提供網站、SEO 與 AI 搜尋、社群經營、廣告與品牌設計等加購服務，讓企業的系統與品牌形象由同一個團隊一起成長。另有「一人公司」方案，協助想先成長、不急著請人的創業者。",
+    ],
+    servicesEn: [
+      "Customer replies & follow-up automation",
+      "Scheduling & reminders",
+      "Quotes, invoices & reporting",
+      "Team workflows & handoffs",
+      "One-Person Company AI team",
+      "Websites, SEO, social media & ads (add-on)",
+    ],
+    servicesZh: [
+      "客戶回覆與跟進自動化",
+      "排程與提醒",
+      "報價、帳單與報表",
+      "團隊流程與交接",
+      "一人公司 AI 團隊",
+      "網站、SEO、社群與廣告（加購）",
+    ],
+    logo: logoShinya,
+    external: "https://shinya.ai",
+    status: "emerging",
+    established: "2026",
+  },
+  {
     id: "cloud-nine-college",
     nameEn: "Cloud Nine College",
     nameZh: "九霄學院",
@@ -282,11 +327,12 @@ const companiesData: Company[] = [
 ];
 
 // Display order across Homepage and Companies page: HSIN HSIN PR first, then Cloud Nine,
-// Bluluma, Hsin Framing, Cambridge Art, La Petite Elli.
+// Bluluma, Shinya, Hsin Framing, Cambridge Art, La Petite Elli.
 const companyOrder = [
   "hsin-events",
   "cloud-nine-college",
   "bluluma",
+  "shinya",
   "hsin-framing",
   "cambridge-art",
   "la-petite-elli",
