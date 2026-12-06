@@ -13,6 +13,15 @@ import imgEvents from "@/assets/hsinhsin-events-business-networking-reception-va
 import imgStudyCentre from "@/assets/cloud-nine-mba-study-centre-richmond.webp";
 import imgOnlineMba from "@/assets/cloud-nine-online-mba-study-at-home.webp";
 import imgHeritage from "@/assets/hero-slide-2-new.webp";
+import logoShinyaSmall from "@/assets/logo-shinya-small.png";
+import logoEventsSmall from "@/assets/logo-hsin-pr-small.png";
+import logoCloudNineSmall from "@/assets/logo-cloud-nine-small.png";
+
+const featuredLogos: Record<string, string> = {
+  shinya: logoShinyaSmall,
+  "hsin-events": logoEventsSmall,
+  "cloud-nine-college": logoCloudNineSmall,
+};
 
 
 const slides = [
@@ -309,7 +318,12 @@ const Index = () => {
                     </div>
                   </div>
                   <div className={`lg:col-span-5 ${reverse ? "lg:order-1" : ""}`}>
-                    <span className="block font-display text-5xl md:text-6xl text-accent/80 leading-none mb-6">{f.num}</span>
+                    <div className="flex items-center gap-5 mb-6">
+                      <span className="font-display text-5xl md:text-6xl text-accent/80 leading-none">{f.num}</span>
+                      <span className="bg-white/95 rounded-sm px-3 py-2 inline-flex items-center">
+                        <img src={featuredLogos[f.id] || c.logo} alt={`${c.nameEn} logo`} loading="lazy" className="h-7 md:h-8 w-auto max-w-[130px] object-contain" />
+                      </span>
+                    </div>
                     <p className="text-accent text-[12px] uppercase tracking-[0.3em] font-semibold mb-3">
                       {t(c.nameEn, c.nameZh)}
                     </p>
