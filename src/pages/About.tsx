@@ -10,7 +10,6 @@ const timelineItems = [
   { year: "1995", en: "Family enterprise established in Vancouver, Canada", zh: "家族企業在加拿大溫哥華成立" },
   { year: "2005", en: "Cambridge Art Center founded to support artistic education", zh: "劍橋藝術中心成立，支持藝術教育" },
   { year: "2015", en: "Cultural programs and community events expanded", zh: "文化項目與社區活動擴展" },
-  { year: "2020", en: "Bluluma Design launched for digital brand strategy", zh: "Bluluma Design 成立，專注數位品牌策略" },
   { year: "2024", en: "HH Nexus Capital platform established", zh: "衡寰國際資本平台成立" },
 ];
 

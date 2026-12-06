@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { companies } from "@/data/companies";
@@ -7,74 +7,156 @@ import SEO from "@/components/SEO";
 import StructuredData from "@/components/StructuredData";
 import { ArrowRight } from "lucide-react";
 
-import heroSlide1 from "@/assets/hero-slide-1-new.webp";
-import heroSlide2 from "@/assets/hero-slide-2-new.webp";
-import heroSlide3 from "@/assets/hero-slide-3-new.webp";
-import sectionCraftsmanship from "@/assets/section-craftsmanship.webp";
-import sectionCulture from "@/assets/section-culture.webp";
-import sectionLifestyle from "@/assets/section-lifestyle.webp";
-import sectionCreative from "@/assets/section-creative.webp";
+import heroGroup from "@/assets/hero-slide-3-new.webp";
+import heroShinya from "@/assets/shinya-ai-digital-solutions-vancouver.webp";
+import heroEvents from "@/assets/hero-slide-1-new.webp";
+import heroCloudNine from "@/assets/cnc-hero.jpg";
+import imgEvents from "@/assets/section-culture.webp";
+import imgCloudNine from "@/assets/cnc-mba-editorial.webp";
+import imgHeritage from "@/assets/hero-slide-2-new.webp";
+import logoShinyaTrim from "@/assets/logo-shinya-trim.png";
+import logoEventsTrim from "@/assets/logo-hsin-pr-trim.png";
+import logoCloudNineTrim from "@/assets/logo-cloud-nine-trim.png";
+
+const featuredLogos: Record<string, string> = {
+  shinya: logoShinyaTrim,
+  "hsin-events": logoEventsTrim,
+  "cloud-nine-college": logoCloudNineTrim,
+};
 
 const slides = [
   {
-    img: heroSlide1,
-    alt: "HSIN HSIN — a multi-sector platform integrating craftsmanship, culture, and lifestyle",
-    kenburns: "animate-kenburns-1",
-    category: "HSIN HSIN HOLDINGS LTD.",
-    categoryZh: "欣欣控股有限公司",
-    headline: "Building Platforms That Create Lasting Value",
-    headlineZh: "打造能創造長期價值的商業平台",
-    sub: "A multi-sector platform integrating craftsmanship, culture, brand strategy, and lifestyle businesses.",
-    subZh: "一個融合工藝、文化、品牌策略與生活方式的多元整合平台。",
-    btn1: "Partner With Us",
-    btn1Zh: "合作發展",
-    btn1Link: "/contact",
-    btn2: "Our Ecosystem",
-    btn2Zh: "我們的生態系統",
-    btn2Link: "/companies",
-  },
-  {
-    img: heroSlide2,
-    alt: "Traditional custom picture framing workshop with heritage craftsmanship tools",
-    kenburns: "animate-kenburns-2",
-    category: "Craftsmanship Heritage",
-    categoryZh: "工藝傳承",
-    headline: "Craftsmanship Rooted in Heritage",
-    headlineZh: "植根於傳承的工藝精神",
-    sub: "Built on decades of material knowledge, presentation expertise, and dedication to quality, our craftsmanship continues to shape lasting value across generations.",
-    subZh: "奠基於數十年的材料知識、呈現專業與對品質的執著，我們的工藝持續塑造跨世代的長久價值。",
-    btn1: "Discover Our Heritage",
-    btn1Zh: "探索我們的傳承",
-    btn1Link: "/founder",
-    btn2: "View Our Companies",
-    btn2Zh: "查看旗下企業",
-    btn2Link: "/companies",
-  },
-  {
-    img: heroSlide3,
-    alt: "Vancouver skyline with mountains at golden hour — rooted locally, connected globally",
+    img: heroGroup,
+    alt: "Vancouver skyline at golden hour — home of the HSIN HSIN family enterprise",
     kenburns: "animate-kenburns-3",
-    category: "Global Vision",
-    categoryZh: "全球視野",
-    headline: "Vancouver Rooted, Globally Connected",
-    headlineZh: "根植溫哥華，連結世界",
-    sub: "Founded in Vancouver in 1995, HSIN HSIN has grown from local craftsmanship roots into a multi-sector platform with international reach and lasting impact.",
-    subZh: "欣欣於1995年在溫哥華創立，從本地工藝根基發展為具有國際影響力與長遠價值的多元平台。",
-    btn1: "Our Story",
-    btn1Zh: "我們的故事",
-    btn1Link: "/about",
-    btn2: "Our Ecosystem",
-    btn2Zh: "生態系統",
-    btn2Link: "/companies",
+    category: "HSIN HSIN Family Enterprise · Since 1995",
+    categoryZh: "欣欣企業 · 1995 年創立",
+    headline: "One Family. Brands Built to Last.",
+    headlineZh: "一個家族，經營長久的品牌",
+    sub: "From a Vancouver framing studio to a family of brands in AI technology, events, education and culture.",
+    subZh: "從溫哥華的畫框工作室出發，發展成橫跨 AI 科技、活動策劃、教育與文化的家族品牌。",
+    btn1: "Explore Our Brands", btn1Zh: "認識旗下品牌", btn1Link: "#brands",
+    btn2: "Our Story", btn2Zh: "我們的故事", btn2Link: "/founder",
+  },
+  {
+    img: heroShinya,
+    alt: "Shinya AI & Digital Solutions sign — AI automation for Vancouver businesses",
+    kenburns: "animate-kenburns-1",
+    category: "Shinya AI & Digital Solutions",
+    categoryZh: "欣曜智能科技",
+    headline: "Your Business Runs. Now It Can Run Itself.",
+    headlineZh: "公司在運轉，現在它能自己跑",
+    sub: "Custom AI automation that cuts admin hours and staffing costs for established business owners.",
+    subZh: "為企業主量身打造 AI 自動化，省下行政時間與人力成本。",
+    btn1: "Visit shinya.ai", btn1Zh: "前往 shinya.ai", btn1Link: "https://shinya.ai",
+    btn2: "About Shinya", btn2Zh: "了解欣曜", btn2Link: "/companies/shinya",
+  },
+  {
+    img: heroEvents,
+    alt: "Premium brand exhibition booth produced by HSIN HSIN Events & PR",
+    kenburns: "animate-kenburns-2",
+    category: "HSIN HSIN Events & PR",
+    categoryZh: "欣欣向榮活動策劃公關",
+    headline: "Events People Remember",
+    headlineZh: "讓人記得的活動",
+    sub: "Brand launches, cultural festivals, corporate galas and PR, planned end to end.",
+    subZh: "品牌發表、文化節慶、企業晚宴與公關，一手包辦。",
+    btn1: "Plan Your Event", btn1Zh: "策劃你的活動", btn1Link: "/contact",
+    btn2: "See Our Work", btn2Zh: "看我們的作品", btn2Link: "/companies/hsin-events",
+  },
+  {
+    img: heroCloudNine,
+    alt: "Historic UK university quadrangle — Cloud Nine College MBA pathways",
+    kenburns: "animate-kenburns-3",
+    category: "Cloud Nine College",
+    categoryZh: "九霄學院",
+    headline: "A UK MBA, Without Leaving Your Career",
+    headlineZh: "不用停下工作，也能拿英國 MBA",
+    sub: "Online MBA and UK university pathways for working professionals.",
+    subZh: "專為在職人士設計的線上 MBA 與英國大學銜接課程。",
+    btn1: "Free MBA Consultation", btn1Zh: "免費 MBA 諮詢", btn1Link: "/cloud-nine-college",
+    btn2: "Explore Programs", btn2Zh: "探索課程", btn2Link: "/cloud-nine-college",
   },
 ];
 
-const sectionImages: Record<string, string> = {
-  "Craftsmanship": sectionCraftsmanship,
-  "Culture": sectionCulture,
-  "Lifestyle": sectionLifestyle,
-  "Creative": sectionCreative,
+type Featured = {
+  id: string;
+  img: string;
+  alt: string;
+  num: string;
+  headlineEn: string;
+  headlineZh: string;
+  bodyEn: string;
+  bodyZh: string;
+  points: { en: string; zh: string }[];
+  primary: { en: string; zh: string; to: string };
+  secondary: { en: string; zh: string; to: string };
 };
+
+const featured: Featured[] = [
+  {
+    id: "shinya",
+    img: heroShinya,
+    alt: "Shinya AI & Digital Solutions office sign",
+    num: "01",
+    headlineEn: "AI that runs the busywork, so owners can run the business.",
+    headlineZh: "讓 AI 處理瑣事，老闆專心經營",
+    bodyEn: "Shinya builds custom AI systems for established companies — follow-ups, quotes, scheduling, reporting and customer replies that used to need extra staff. Websites, SEO, social media and branding are available as add-ons, all from one team.",
+    bodyZh: "欣曜為已在營運的企業量身打造 AI 系統：客戶跟進、報價、排程、報表與客服回覆，過去要多請人才做得完的事，現在交給系統。網站、SEO、社群與品牌設計也能一併處理，一個團隊全包。",
+    points: [
+      { en: "Custom AI automation", zh: "量身打造 AI 自動化" },
+      { en: "AI boss assistant for owners", zh: "老闆的 AI 特助" },
+      { en: "Websites, SEO & marketing add-ons", zh: "網站、SEO 與行銷加購" },
+    ],
+    primary: { en: "Visit shinya.ai", zh: "前往 shinya.ai", to: "https://shinya.ai" },
+    secondary: { en: "Learn more", zh: "了解更多", to: "/companies/shinya" },
+  },
+  {
+    id: "hsin-events",
+    img: imgEvents,
+    alt: "Guests at an art exhibition opening organised by HSIN HSIN Events & PR",
+    num: "02",
+    headlineEn: "Launches, festivals and galas with a story worth telling.",
+    headlineZh: "每一場活動，都值得被傳頌",
+    bodyEn: "HSIN HSIN Events & PR plans brand launches, cultural festivals, exhibitions and corporate events for Vancouver's business and Chinese-Canadian communities — from concept, venue and sponsors to media coverage on the day.",
+    bodyZh: "欣欣向榮活動策劃公關為溫哥華的企業與華人社群策劃品牌發表、文化節慶、展覽與企業活動，從概念、場地、贊助到當天的媒體曝光，全程負責。",
+    points: [
+      { en: "Brand launches & exhibitions", zh: "品牌發表與展覽" },
+      { en: "Cultural festivals & galas", zh: "文化節慶與晚宴" },
+      { en: "PR & media relations", zh: "公關與媒體關係" },
+    ],
+    primary: { en: "See our events", zh: "看我們辦過的活動", to: "/companies/hsin-events" },
+    secondary: { en: "Plan your event", zh: "策劃你的活動", to: "/contact" },
+  },
+  {
+    id: "cloud-nine-college",
+    img: imgCloudNine,
+    alt: "Working professionals studying for an online MBA with Cloud Nine College",
+    num: "03",
+    headlineEn: "A UK-recognised MBA that fits around your career.",
+    headlineZh: "配合你的工作節奏，完成英國認可的 MBA",
+    bodyEn: "Through Cloud Nine College, HSIN HSIN connects working professionals with online MBA programs and UK university pathways. Book a free consultation and we will match you with the program that fits your goals, schedule and budget.",
+    bodyZh: "欣欣透過九霄學院，為在職人士引薦線上 MBA 與英國大學銜接課程。預約免費諮詢，我們依你的目標、時間與預算，配對最適合的課程。",
+    points: [
+      { en: "Online MBA for professionals", zh: "在職人士線上 MBA" },
+      { en: "UK university pathways", zh: "英國大學銜接課程" },
+      { en: "Free one-on-one consultation", zh: "免費一對一諮詢" },
+    ],
+    primary: { en: "Book a free consultation", zh: "預約免費諮詢", to: "/cloud-nine-college" },
+    secondary: { en: "Explore programs", zh: "探索課程", to: "/cloud-nine-college" },
+  },
+];
+
+const familyIds = ["cambridge-art", "la-petite-elli"];
+
+const isExternal = (to: string) => to.startsWith("http");
+
+const CtaLink = ({ to, children, className }: { to: string; children: ReactNode; className: string }) =>
+  isExternal(to) ? (
+    <a href={to} target="_blank" rel="noopener noreferrer" className={className}>{children}</a>
+  ) : (
+    <Link to={to} className={className}>{children}</Link>
+  );
 
 const Index = () => {
   const { t } = useLanguage();
@@ -86,59 +168,76 @@ const Index = () => {
   useEffect(() => {
     const id = setInterval(next, 7000);
     return () => clearInterval(id);
-  }, [next]);
+  }, [next, current]);
+
+  const go = (to: string) => {
+    if (isExternal(to)) {
+      window.open(to, "_blank", "noopener,noreferrer");
+    } else if (to.startsWith("#")) {
+      document.getElementById(to.slice(1))?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      navigate(to);
+      window.scrollTo(0, 0);
+    }
+  };
 
   const slide = slides[current];
+  const byId = (id: string) => companies.find((c) => c.id === id);
+  const family = familyIds.map(byId).filter(Boolean) as typeof companies;
+  const framing = byId("hsin-framing");
 
   return (
     <Layout>
       <SEO
-        title="HSIN HSIN | Vancouver Family Enterprise Group"
-        description="HSIN HSIN is a Vancouver-based family enterprise connecting craftsmanship, art education, cultural events, lifestyle brands, and digital design through a multi-generational business ecosystem."
+        title="HSIN HSIN 欣欣企業 | Vancouver Family Enterprise — AI, Events & Education"
+        description="HSIN HSIN is a Vancouver family enterprise since 1995. Our brands: Shinya AI automation for businesses, HSIN HSIN Events & PR, and Cloud Nine College online MBA."
         path="/"
       />
       <StructuredData />
 
-      {/* ═══════════ HERO ═══════════ */}
-      <section className="relative h-screen min-h-[600px] max-h-[1000px] flex items-center overflow-hidden">
+      {/* ═══════════ HERO SLIDER ═══════════ */}
+      <section className="relative h-screen min-h-[620px] max-h-[1000px] flex items-center overflow-hidden">
         {slides.map((s, i) => (
           <div
             key={i}
-            className={`absolute inset-0 transition-opacity duration-[1500ms] ease-in-out ${
-              i === current ? "opacity-100" : "opacity-0"
-            }`}
+            aria-hidden={i !== current}
+            className={`absolute inset-0 transition-opacity duration-[1500ms] ease-in-out ${i === current ? "opacity-100" : "opacity-0"}`}
           >
             <img
               src={s.img}
               alt={s.alt}
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : "auto"}
               className={`absolute inset-0 w-full h-full object-cover ${s.kenburns}`}
             />
           </div>
         ))}
         <div className="absolute inset-0 hero-slide-overlay" />
 
-        {/* Text block */}
         <div className="relative z-10 section-container w-full">
-          <div className="max-w-2xl">
-            <p className="label-accent text-accent/80 mb-4 drop-shadow">
+          <div className="max-w-2xl" key={current}>
+            <p className="label-accent text-accent/90 mb-4 drop-shadow">
               {t(slide.category, slide.categoryZh)}
             </p>
-            <h1 className="font-display text-4xl md:text-6xl lg:text-7xl text-primary-foreground font-medium leading-[1.05] tracking-tight drop-shadow-lg transition-all duration-700">
-              {t(slide.headline, slide.headlineZh)}
-            </h1>
-            <p className="text-primary-foreground/60 mt-6 text-sm md:text-[15px] leading-relaxed max-w-lg font-light drop-shadow transition-all duration-700">
+            {current === 0 ? (
+              <h1 className="font-display text-4xl md:text-6xl lg:text-7xl text-primary-foreground font-medium leading-[1.05] tracking-tight drop-shadow-lg">
+                {t(slide.headline, slide.headlineZh)}
+              </h1>
+            ) : (
+              <p className="font-display text-4xl md:text-6xl lg:text-7xl text-primary-foreground font-medium leading-[1.05] tracking-tight drop-shadow-lg">
+                {t(slide.headline, slide.headlineZh)}
+              </p>
+            )}
+            <p className="text-primary-foreground/75 mt-6 text-[15px] md:text-base leading-relaxed max-w-lg font-light drop-shadow">
               {t(slide.sub, slide.subZh)}
             </p>
-            <div className="flex items-center gap-4 mt-10">
-              <button
-                onClick={() => { navigate(slide.btn1Link); window.scrollTo(0, 0); }}
-                className="btn-primary bg-accent text-accent-foreground hover:bg-warm-dark"
-              >
+            <div className="flex flex-wrap items-center gap-4 mt-10">
+              <button onClick={() => go(slide.btn1Link)} className="btn-primary bg-accent text-accent-foreground hover:bg-warm-dark">
                 {t(slide.btn1, slide.btn1Zh)}
               </button>
               <button
-                onClick={() => { navigate(slide.btn2Link); window.scrollTo(0, 0); }}
-                className="btn-outline text-primary-foreground/70 border-primary-foreground/20 hover:text-primary-foreground hover:border-primary-foreground/40"
+                onClick={() => go(slide.btn2Link)}
+                className="btn-outline text-primary-foreground/80 border-primary-foreground/30 hover:text-primary-foreground hover:border-primary-foreground/60"
               >
                 {t(slide.btn2, slide.btn2Zh)}
               </button>
@@ -146,369 +245,185 @@ const Index = () => {
           </div>
         </div>
 
-        {/* Slide indicators */}
         <div className="absolute bottom-10 left-0 right-0 z-10">
           <div className="section-container flex items-center gap-6">
-            {slides.map((_, i) => (
+            {slides.map((s, i) => (
               <button
                 key={i}
                 onClick={() => setCurrent(i)}
-                className={`transition-all duration-500 ${
-                  i === current
-                    ? "w-12 h-[2px] bg-accent"
-                    : "w-6 h-[1px] bg-primary-foreground/25 hover:bg-primary-foreground/40"
-                }`}
-                aria-label={`Go to slide ${i + 1}`}
-              />
+                className="group flex flex-col items-start gap-2 text-left"
+                aria-label={t(`Show ${s.category}`, `顯示 ${s.categoryZh}`)}
+              >
+                <span className={`block transition-all duration-500 ${i === current ? "w-12 h-[2px] bg-accent" : "w-6 h-[1px] bg-primary-foreground/30 group-hover:bg-primary-foreground/60"}`} />
+                <span className={`hidden md:block text-[10px] tracking-[0.2em] uppercase transition-colors ${i === current ? "text-primary-foreground/80" : "text-primary-foreground/30"}`}>
+                  {i === 0 ? t("HSIN HSIN", "欣欣企業") : t(s.category, s.categoryZh)}
+                </span>
+              </button>
             ))}
-            <span className="text-primary-foreground/20 text-[11px] tracking-widest font-light ml-auto">
-              {String(current + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
-            </span>
           </div>
         </div>
       </section>
 
-      {/* ═══════════ BRAND POSITIONING ═══════════ */}
-      <section className="py-24 md:py-36">
+      {/* ═══════════ WHO WE ARE ═══════════ */}
+      <section className="py-24 md:py-32">
         <div className="section-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-start">
             <div className="lg:col-span-5">
-              <p className="label-accent mb-4">{t("Brand Positioning", "品牌定位")}</p>
+              <p className="label-accent mb-4">{t("Who We Are", "關於欣欣")}</p>
               <h2 className="font-display text-3xl md:text-5xl text-foreground leading-[1.1] mb-6">
-                {t("Professional · Innovative · Exceptional", "專業・創新・非凡")}
+                {t("A Vancouver family enterprise, two generations strong.", "溫哥華家族企業，兩代傳承")}
               </h2>
-              <p className="font-display text-xl md:text-2xl text-accent italic mb-8">
-                {t("Born for Value", "為價值而生")}
-              </p>
-              <div className="divider-accent mb-8" />
+              <div className="divider-accent" />
             </div>
-            <div className="lg:col-span-7 space-y-6 text-muted-foreground leading-[1.9] text-[15px]">
+            <div className="lg:col-span-7 space-y-6 text-muted-foreground leading-[1.9] text-[15px] md:text-base">
               <p>
                 {t(
-                  "Founded in 1995, HSIN HSIN HOLDINGS LTD. has evolved into a multi-sector platform integrating craftsmanship, culture, brand strategy, and lifestyle businesses.",
-                  "自 1995 年創立以來，欣欣控股已發展為一個融合工藝、文化、品牌策略與生活方式的多元整合平台。"
+                  "HSIN HSIN began in 1995 as a family framing studio in Vancouver. Today the next generation runs a family of focused brands — each one independent, each one built on the same promise: professional work, real relationships, and value that lasts.",
+                  "欣欣 1995 年從溫哥華一間家族畫框工作室起步。今天由第二代接手，經營一系列專注的品牌：每個品牌獨立運作，但都守著同一個承諾——專業的服務、真誠的關係、經得起時間的價值。"
                 )}
               </p>
-              <div className="border-l-2 border-accent/40 pl-6 space-y-2 text-foreground/80">
-                <p className="font-display text-lg md:text-xl leading-snug">
-                  {t("We are not a single-industry company.", "我們不是單一產業公司。")}
-                </p>
-                <p className="font-display text-lg md:text-xl leading-snug">
-                  {t(
-                    "What we are building is a sustainable value system and platform architecture.",
-                    "我們在建立的是：一個可持續運作的「價值系統」與「平台架構」。"
-                  )}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════ CORE PHILOSOPHY ═══════════ */}
-      <section className="bg-secondary py-24 md:py-36">
-        <div className="section-container">
-          <div className="max-w-3xl mb-16">
-            <p className="label-accent mb-4">{t("Core Philosophy", "核心理念")}</p>
-            <h2 className="font-display text-3xl md:text-5xl text-foreground leading-[1.1] mb-8">
-              {t(
-                "Business is not only about scale — but about long-term value creation.",
-                "企業的本質，不只是成長，而是能否創造長期價值與社會影響力。"
-              )}
-            </h2>
-            <div className="divider-accent" />
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border">
-            {[
-              { en: "Professionalism builds trust", zh: "專業建立信任" },
-              { en: "Brand amplifies value", zh: "品牌放大價值" },
-              { en: "Structure determines scale", zh: "結構決定規模" },
-            ].map((item, i) => (
-              <div key={i} className="bg-secondary p-10">
-                <p className="text-accent font-display text-3xl mb-4">0{i + 1}</p>
-                <p className="font-display text-xl text-foreground leading-snug">{t(item.en, item.zh)}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl">
-            <p className="font-display text-2xl md:text-3xl text-foreground italic">
-              {t("Structure creates scale.", "結構決定規模。")}
-            </p>
-            <p className="font-display text-2xl md:text-3xl text-foreground italic">
-              {t("Trust creates longevity.", "信任成就永續。")}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════ ABOUT TEASER — SPLIT LAYOUT ═══════════ */}
-      <section className="py-24 md:py-36">
-        <div className="section-container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-            <div>
-              <p className="label-accent mb-4">{t("About HSIN HSIN", "關於欣欣")}</p>
-              <h2 className="font-display text-3xl md:text-5xl text-foreground leading-[1.1] mb-8">
-                {t("A Vancouver Family Enterprise Platform", "溫哥華家族企業平台")}
-              </h2>
-              <div className="divider-accent mb-8" />
-              <p className="text-muted-foreground leading-[1.8] text-[15px] mb-6">
-                {t(
-                  "Founded in Vancouver in 1995, HSIN HSIN has evolved from a craftsmanship studio into a multi-layered platform integrating craftsmanship, culture, capital, brand systems, and the lifestyle economy. We don't build projects — we build platforms that scale.",
-                  "欣欣於 1995 年在溫哥華創立，從工藝工作室發展為融合工藝、文化、資本、品牌系統與生活方式經濟的多層次平台。我們不做單一項目，我們打造可持續放大的平台。"
-                )}
-              </p>
-              <blockquote className="border-l-2 border-accent/40 pl-6 text-foreground/80 italic font-display text-xl md:text-2xl leading-snug">
-                {t(
-                  "Professional · Innovative · Extraordinary — Rooted in Value.",
-                  "專業・創新・非凡，為價值而生。"
-                )}
+              <blockquote className="border-l-2 border-accent/50 pl-6 font-display italic text-xl md:text-2xl text-foreground/85 leading-snug">
+                {t("“Success only matters when it is transformed into lasting value.”", "「成功，只有轉化為長期價值，才有意義。」")}
+                <footer className="not-italic font-sans text-[12px] tracking-[0.2em] uppercase text-muted-foreground mt-4">
+                  Emily Lin · {t("CEO, HSIN HSIN", "欣欣企業 執行長")}
+                </footer>
               </blockquote>
-              <div className="mt-10">
-                <Link
-                  to="/about"
-                  className="inline-flex items-center gap-2 text-accent text-[13px] font-medium tracking-[0.1em] uppercase hover:gap-3 transition-all"
-                >
-                  {t("Learn more about us", "了解更多")} <ArrowRight size={14} />
-                </Link>
-              </div>
-            </div>
-            <div className="relative">
-              <div className="aspect-[4/5] overflow-hidden">
-                <img
-                  src={sectionCraftsmanship}
-                  alt="Heritage craftsmanship frames and materials"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="absolute -bottom-6 -left-6 w-28 h-28 border-2 border-accent/20 hidden lg:block" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* ═══════════ ECOSYSTEM SECTION ═══════════ */}
-      <section className="bg-primary text-primary-foreground py-24 md:py-36">
+      {/* ═══════════ FEATURED BRANDS ═══════════ */}
+      <section id="brands" className="bg-primary text-primary-foreground py-24 md:py-32 scroll-mt-20">
         <div className="section-container">
-          <div className="max-w-2xl mb-20">
-            <p className="label-accent text-accent/70 mb-4">{t("Our Portfolio", "企業版圖")}</p>
-            <h2 className="font-display text-3xl md:text-5xl text-primary-foreground leading-[1.1] mb-8">
-              {t("Our Ecosystem", "我們的生態系統")}
+          <div className="max-w-2xl mb-16 md:mb-24">
+            <p className="label-accent text-accent/80 mb-4">{t("Our Brands", "旗下品牌")}</p>
+            <h2 className="font-display text-3xl md:text-5xl text-primary-foreground leading-[1.1]">
+              {t("Three brands. One family standard.", "三個品牌，同一個家族標準")}
             </h2>
-            <div className="w-12 h-[1.5px] bg-accent/50 mb-8" />
-            <p className="text-primary-foreground/50 leading-[1.8] text-[15px]">
-              {t(
-                "HSIN HSIN is a multi-generational family enterprise connecting craftsmanship, culture, lifestyle, creative industries, and digital innovation. Each company operates independently while contributing to a shared ecosystem rooted in quality, creativity, and long-term value.",
-                "欣欣是一家多代家族企業，連結工藝、文化、生活、創意產業與數位創新。每家公司獨立運營，同時為一個植根於品質、創意和長期價值的共享生態系統做出貢獻。"
-              )}
-            </p>
           </div>
 
-          {/* Company grid — staggered */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-primary-foreground/5">
-            {companies.map((company, i) => {
-              const sectionImg = sectionImages[company.categoryEn];
-              
-              const card = (
-                <article
-                  key={company.id}
-                  className="bg-primary p-8 md:p-10 group hover:bg-earth-light/30 transition-colors duration-500 flex flex-col h-full"
-                >
-                  <p className="text-accent/60 text-[10px] uppercase tracking-[0.3em] font-sans font-semibold mb-3">
-                    {t(company.categoryEn, company.categoryZh)}
-                  </p>
-                  <h3 className="font-display text-xl md:text-2xl text-primary-foreground mb-6 leading-snug">
-                    {t(company.nameEn, company.nameZh)}
-                  </h3>
-
-                  {/* Logo panel */}
-                  <div className="bg-background w-full flex items-center justify-center mb-6 py-6 px-4">
-                    <img
-                      src={company.logo}
-                      alt={`${company.nameEn} logo`}
-                      className="max-w-full h-auto object-contain"
-                    />
-                  </div>
-
-                  <p className="text-primary-foreground/40 text-sm leading-relaxed flex-1 mb-6">
-                    {t(company.descEn, company.descZh)}
-                  </p>
-
-                  <span className="inline-flex items-center gap-1.5 text-accent/70 text-[12px] font-medium tracking-[0.1em] uppercase group-hover:gap-2.5 group-hover:text-accent transition-all">
-                    {company.ctaLabelEn ? (
-                      <>{t(company.ctaLabelEn, company.ctaLabelZh || company.ctaLabelEn)} <ArrowRight size={12} /></>
-                    ) : (
-                      <>{t("Learn More", "了解更多")} <ArrowRight size={12} /></>
-                    )}
-                  </span>
-                </article>
-              );
-
-              const to = company.customPath || `/companies/${company.id}`;
+          <div className="space-y-24 md:space-y-36">
+            {featured.map((f, i) => {
+              const c = byId(f.id);
+              if (!c) return null;
+              const reverse = i % 2 === 1;
               return (
-                <Link key={company.id} to={to}>
-                  {card}
-                </Link>
+                <article key={f.id} className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20 items-center">
+                  <div className={`lg:col-span-7 ${reverse ? "lg:order-2" : ""}`}>
+                    <div className="aspect-[4/3] overflow-hidden">
+                      <img src={f.img} alt={f.alt} loading="lazy" className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-[1200ms]" />
+                    </div>
+                  </div>
+                  <div className={`lg:col-span-5 ${reverse ? "lg:order-1" : ""}`}>
+                    <div className="flex items-center gap-5 mb-8">
+                      <span className="font-display text-5xl md:text-6xl text-accent/80 leading-none">{f.num}</span>
+                      <div className="bg-background px-5 py-4 min-w-[140px] flex items-center justify-center">
+                        <img src={featuredLogos[f.id] || c.logo} alt={`${c.nameEn} logo`} className="h-10 md:h-12 w-auto max-w-[180px] object-contain" />
+                      </div>
+                    </div>
+                    <p className="text-accent/80 text-[11px] uppercase tracking-[0.3em] font-semibold mb-3">
+                      {t(c.nameEn, c.nameZh)}
+                    </p>
+                    <h3 className="font-display text-2xl md:text-4xl text-primary-foreground leading-[1.15] mb-6">
+                      {t(f.headlineEn, f.headlineZh)}
+                    </h3>
+                    <p className="text-primary-foreground/65 leading-[1.85] text-[15px] mb-8">{t(f.bodyEn, f.bodyZh)}</p>
+                    <ul className="space-y-3 mb-10">
+                      {f.points.map((p) => (
+                        <li key={p.en} className="flex items-center gap-3 text-primary-foreground/85 text-[15px]">
+                          <span className="w-5 h-[1px] bg-accent" />
+                          {t(p.en, p.zh)}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="flex flex-wrap items-center gap-6">
+                      <CtaLink to={f.primary.to} className="btn-primary bg-accent text-accent-foreground hover:bg-warm-dark">
+                        {t(f.primary.en, f.primary.zh)}
+                      </CtaLink>
+                      <CtaLink to={f.secondary.to} className="inline-flex items-center gap-2 text-accent text-[13px] font-medium tracking-[0.1em] uppercase hover:gap-3 transition-all">
+                        {t(f.secondary.en, f.secondary.zh)} <ArrowRight size={14} />
+                      </CtaLink>
+                    </div>
+                  </div>
+                </article>
               );
             })}
           </div>
         </div>
       </section>
 
-
-      {/* ═══════════ STRATEGIC POSITIONING ═══════════ */}
-      <section className="py-24 md:py-36 bg-secondary">
+      {/* ═══════════ MORE FROM THE FAMILY ═══════════ */}
+      <section className="py-24 md:py-32 bg-secondary">
         <div className="section-container">
-          <div className="max-w-3xl mb-16">
-            <p className="label-accent mb-4">{t("Strategic Positioning", "策略定位")}</p>
-            <h2 className="font-display text-3xl md:text-5xl text-foreground leading-[1.1] mb-8">
-              {t(
-                "HSIN HSIN is not a traditional company — we are a multi-layered platform.",
-                "欣欣不是一家傳統公司——我們是一個多層次的整合平台。"
-              )}
+          <div className="max-w-2xl mb-14">
+            <p className="label-accent mb-4">{t("More From the Family", "家族其他品牌")}</p>
+            <h2 className="font-display text-3xl md:text-4xl text-foreground leading-[1.15]">
+              {t("Culture and lifestyle, close to home.", "文化與生活，貼近日常")}
             </h2>
-            <div className="divider-accent" />
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-px bg-border mb-16">
-            {[
-              { en: "Craftsmanship", zh: "工藝" },
-              { en: "Culture", zh: "文化" },
-              { en: "Capital", zh: "資本" },
-              { en: "Brand Systems", zh: "品牌系統" },
-              { en: "Lifestyle Economy", zh: "生活方式經濟" },
-            ].map((p, i) => (
-              <div key={i} className="bg-secondary p-8 text-center">
-                <p className="text-accent font-display text-2xl mb-3">0{i + 1}</p>
-                <p className="font-display text-base md:text-lg text-foreground leading-snug">{t(p.en, p.zh)}</p>
-              </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-border">
+            {family.map((c) => (
+              <Link key={c.id} to={c.customPath || `/companies/${c.id}`} className="group bg-background p-8 md:p-12 flex flex-col">
+                <div className="h-20 flex items-center mb-8">
+                  <img src={c.logo} alt={`${c.nameEn} logo`} loading="lazy" className="max-h-20 w-auto object-contain" />
+                </div>
+                <p className="text-accent text-[11px] uppercase tracking-[0.3em] font-semibold mb-3">{t(c.categoryEn, c.categoryZh)}</p>
+                <h3 className="font-display text-2xl text-foreground mb-4">{t(c.nameEn, c.nameZh)}</h3>
+                <p className="text-muted-foreground text-[15px] leading-relaxed flex-1 mb-8">{t(c.descEn, c.descZh)}</p>
+                <span className="inline-flex items-center gap-2 text-accent text-[12px] font-medium tracking-[0.1em] uppercase group-hover:gap-3 transition-all">
+                  {t("Learn more", "了解更多")} <ArrowRight size={12} />
+                </span>
+              </Link>
             ))}
           </div>
-          <div className="max-w-3xl">
-            <p className="font-display text-3xl md:text-4xl text-foreground leading-tight mb-3">
-              {t("We don't build projects.", "我們不做單一項目。")}
-            </p>
-            <p className="font-display text-3xl md:text-4xl text-accent italic leading-tight">
-              {t("We build platforms that scale.", "我們打造可持續放大的平台。")}
-            </p>
-          </div>
         </div>
       </section>
 
-      {/* ═══════════ CEO TEASER ═══════════ */}
-      <section className="bg-primary text-primary-foreground py-24 md:py-36">
+      {/* ═══════════ HERITAGE ═══════════ */}
+      <section className="py-24 md:py-32">
         <div className="section-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-            <div className="lg:col-span-5">
-              <p className="label-accent text-accent/70 mb-4">{t("CEO Profile", "執行長")}</p>
-              <h2 className="font-display text-4xl md:text-5xl text-primary-foreground leading-[1.05] mb-4">
-                Emily Lin
-              </h2>
-              <p className="font-display text-2xl text-accent/80 italic mb-6">林欣怡</p>
-              <p className="text-primary-foreground/60 text-sm uppercase tracking-[0.2em] font-medium mb-8">
-                {t(
-                  "Building Platforms that Connect Culture, Business and Legacy",
-                  "連結文化、商業與傳承的平台建構者"
-                )}
-              </p>
-              <div className="w-12 h-[1.5px] bg-accent/50 mb-8" />
-              <ul className="space-y-2 text-primary-foreground/50 text-sm">
-                <li>● {t("CEO · HSIN HSIN HOLDINGS", "執行長 · 欣欣控股")}</li>
-                <li>● {t("President · HH Nexus Capital", "總裁 · 衡寰國際資本")}</li>
-              </ul>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-24 items-center">
+            <div className="aspect-[4/3] overflow-hidden">
+              <img src={imgHeritage} alt="Hand-finished picture frames from the original HSIN HSIN framing workshop" loading="lazy" className="w-full h-full object-cover" />
             </div>
-            <div className="lg:col-span-7 space-y-5 text-primary-foreground/55 leading-[1.9] text-[15px]">
-              <p>
-                {t(
-                  "A cross-disciplinary value architect with a background spanning luxury brands — Maison Birks, Van Cleef & Arpels, and Tiffany & Co. — high-end client relationship management, and the long-term cultivation of brand trust.",
-                  "跨界時代的價值建築者，背景橫跨國際精品品牌——Maison Birks、梵克雅寶與 Tiffany & Co.——高端客戶關係管理與品牌長期信任的建立。"
-                )}
-              </p>
-              <blockquote className="border-l-2 border-accent/50 pl-6 font-display italic text-xl md:text-2xl text-primary-foreground/90 leading-snug">
-                {t(
-                  "“Success only matters when it is transformed into lasting value.”",
-                  "「成功，只有轉化為長期價值，才有意義。」"
-                )}
-              </blockquote>
-              <div className="pt-4">
-                <Link
-                  to="/founder"
-                  className="inline-flex items-center gap-2 text-accent text-[13px] font-medium tracking-[0.1em] uppercase hover:gap-3 transition-all"
-                >
-                  {t("Read full biography", "閱讀完整簡介")} <ArrowRight size={14} />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════ IMPACT & VISION ═══════════ */}
-      <section className="py-24 md:py-36">
-        <div className="section-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-            <div className="lg:col-span-5">
-              <p className="label-accent mb-4">{t("Impact & Vision", "影響力與願景")}</p>
+            <div>
+              <p className="label-accent mb-4">{t("Where It Began · 1995", "從這裡開始 · 1995")}</p>
               <h2 className="font-display text-3xl md:text-5xl text-foreground leading-[1.1] mb-8">
-                {t("A platform validated by time", "一個能被時間驗證的價值系統")}
+                {t("Built frame by frame.", "一框一框，做出來的家業")}
               </h2>
               <div className="divider-accent mb-8" />
-              <p className="text-muted-foreground leading-[1.9] text-[15px]">
+              <p className="text-muted-foreground leading-[1.9] text-[15px] md:text-base mb-6">
                 {t(
-                  "We aim to build not just a company, but a value system that endures — measured not by quarters, but by generations.",
-                  "我們希望建立的不只是企業，而是一個能被時間驗證的價值系統——不以季度衡量，而以世代為單位。"
+                  "Our parents founded Hsin Framing in Vancouver and spent decades framing art for collectors, galleries and designers. That workshop taught our family what still guides every brand today: patience, precision and pride in the finished piece.",
+                  "爸媽在溫哥華創立欣欣畫框，數十年來為收藏家、畫廊與設計師裝裱作品。那間工作室教會我們的，至今仍是每個品牌的準則：耐心、精準，以及對成品的自豪。"
                 )}
               </p>
-            </div>
-            <div className="lg:col-span-7">
-              <ul className="space-y-px bg-border">
-                {[
-                  { en: "Connects business and culture", zh: "連結商業與文化" },
-                  { en: "Elevates lifestyle standards", zh: "提升生活方式標準" },
-                  { en: "Creates long-term brand equity", zh: "創造長期品牌價值" },
-                  { en: "Generates sustainable social impact", zh: "產生永續的社會影響力" },
-                ].map((v, i) => (
-                  <li key={i} className="bg-background flex items-start gap-6 py-6 px-2">
-                    <span className="text-accent font-display text-xl w-10 flex-shrink-0">0{i + 1}</span>
-                    <span className="font-display text-xl md:text-2xl text-foreground leading-snug">
-                      {t(v.en, v.zh)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              {framing && (
+                <Link to="/founder" className="inline-flex items-center gap-2 text-accent text-[13px] font-medium tracking-[0.1em] uppercase hover:gap-3 transition-all">
+                  {t("Read our family story", "閱讀家族故事")} <ArrowRight size={14} />
+                </Link>
+              )}
             </div>
           </div>
         </div>
       </section>
 
-      {/* ═══════════ BRAND STATEMENT ═══════════ */}
-      <section className="bg-primary text-primary-foreground py-28 md:py-40">
-        <div className="section-container text-center max-w-4xl mx-auto">
-          <p className="label-accent text-accent/70 mb-8">{t("Brand Statement", "品牌宣言")}</p>
-          <p className="font-display text-3xl md:text-5xl lg:text-6xl text-primary-foreground leading-[1.15] mb-6">
-            {t(
-              "A platform where craftsmanship meets culture, and business becomes lasting value.",
-              "在工藝與文化之間，讓商業成為可以被時間留下的價值。"
-            )}
-          </p>
-        </div>
-      </section>
-
-      {/* ═══════════ CTA STRIP ═══════════ */}
-      <section className="bg-secondary py-20 md:py-28">
-        <div className="section-container text-center">
-          <h2 className="font-display text-3xl md:text-4xl text-foreground mb-4">
-            {t("Partner With Us", "合作發展")}
+      {/* ═══════════ CTA ═══════════ */}
+      <section className="bg-primary text-primary-foreground py-24 md:py-32">
+        <div className="section-container text-center max-w-3xl mx-auto">
+          <p className="label-accent text-accent/80 mb-6">{t("Work With Us", "與我們合作")}</p>
+          <h2 className="font-display text-3xl md:text-5xl text-primary-foreground leading-[1.15] mb-6">
+            {t("Tell us what you need. We'll connect you with the right brand.", "告訴我們你的需要，我們為你找對的品牌")}
           </h2>
-          <p className="text-muted-foreground text-sm max-w-md mx-auto mb-8">
+          <p className="text-primary-foreground/60 text-[15px] max-w-xl mx-auto mb-10">
             {t(
-              "Explore collaboration, investment, and strategic partnership opportunities across our platform.",
-              "探索跨平台的合作、投資與策略夥伴關係機會。"
+              "AI automation, an event, an MBA, or a partnership — one message reaches our whole family.",
+              "AI 自動化、活動策劃、MBA 課程或合作提案，一封訊息就能找到我們全家。"
             )}
           </p>
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 text-accent text-[13px] font-medium tracking-[0.1em] uppercase hover:gap-3 transition-all"
-          >
-            {t("Get in touch", "聯絡我們")} <ArrowRight size={14} />
+          <Link to="/contact" className="btn-primary bg-accent text-accent-foreground hover:bg-warm-dark">
+            {t("Contact Us", "聯絡我們")}
           </Link>
         </div>
       </section>

@@ -326,16 +326,17 @@ const companiesData: Company[] = [
   },
 ];
 
-// Display order across Homepage and Companies page: HSIN HSIN PR first, then Cloud Nine,
-// Bluluma, Shinya, Hsin Framing, Cambridge Art, La Petite Elli.
+// Display order across Homepage and Companies page (Dec 2026 repositioning):
+// featured brands first (Shinya, HSIN HSIN Events & PR, Cloud Nine), then the
+// wider family (Cambridge Art Center, La Petite Elli), then the founding heritage
+// business (Hsin Framing). Bluluma is credited in the footer only.
 const companyOrder = [
+  "shinya",
   "hsin-events",
   "cloud-nine-college",
-  "bluluma",
-  "shinya",
-  "hsin-framing",
   "cambridge-art",
   "la-petite-elli",
+  "hsin-framing",
 ];
 
 export const companies: Company[] = companyOrder
