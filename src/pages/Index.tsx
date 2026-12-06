@@ -7,27 +7,18 @@ import SEO from "@/components/SEO";
 import StructuredData from "@/components/StructuredData";
 import { ArrowRight } from "lucide-react";
 
-import heroGroup from "@/assets/hero-slide-3-new.webp";
-import heroShinya from "@/assets/shinya-ai-digital-solutions-vancouver.webp";
-import heroEvents from "@/assets/hero-slide-1-new.webp";
-import heroCloudNine from "@/assets/cnc-hero.jpg";
-import imgEvents from "@/assets/section-culture.webp";
-import imgCloudNine from "@/assets/cnc-mba-editorial.webp";
+import heroGroup from "@/assets/vancouver-false-creek-hsinhsin-family-enterprise.webp";
+import imgShinya from "@/assets/shinya-ai-automation-business-owner-vancouver.webp";
+import imgEvents from "@/assets/hsinhsin-events-business-networking-reception-vancouver.webp";
+import imgStudyCentre from "@/assets/cloud-nine-mba-study-centre-richmond.webp";
+import imgOnlineMba from "@/assets/cloud-nine-online-mba-study-at-home.webp";
 import imgHeritage from "@/assets/hero-slide-2-new.webp";
-import logoShinyaTrim from "@/assets/logo-shinya-trim.png";
-import logoEventsTrim from "@/assets/logo-hsin-pr-trim.png";
-import logoCloudNineTrim from "@/assets/logo-cloud-nine-trim.png";
 
-const featuredLogos: Record<string, string> = {
-  shinya: logoShinyaTrim,
-  "hsin-events": logoEventsTrim,
-  "cloud-nine-college": logoCloudNineTrim,
-};
 
 const slides = [
   {
     img: heroGroup,
-    alt: "Vancouver skyline at golden hour — home of the HSIN HSIN family enterprise",
+    alt: "Downtown Vancouver and False Creek on a sunny day — home of the HSIN HSIN family enterprise",
     kenburns: "animate-kenburns-3",
     category: "HSIN HSIN Family Enterprise · Since 1995",
     categoryZh: "欣欣企業 · 1995 年創立",
@@ -39,8 +30,8 @@ const slides = [
     btn2: "Our Story", btn2Zh: "我們的故事", btn2Link: "/founder",
   },
   {
-    img: heroShinya,
-    alt: "Shinya AI & Digital Solutions sign — AI automation for Vancouver businesses",
+    img: imgShinya,
+    alt: "Vancouver business owner reviewing automated orders and follow-ups on her laptop",
     kenburns: "animate-kenburns-1",
     category: "Shinya AI & Digital Solutions",
     categoryZh: "欣曜智能科技",
@@ -52,8 +43,8 @@ const slides = [
     btn2: "About Shinya", btn2Zh: "了解欣曜", btn2Link: "/companies/shinya",
   },
   {
-    img: heroEvents,
-    alt: "Premium brand exhibition booth produced by HSIN HSIN Events & PR",
+    img: imgEvents,
+    alt: "Guests networking at a Chinese-Canadian business reception organised by HSIN HSIN Events & PR",
     kenburns: "animate-kenburns-2",
     category: "HSIN HSIN Events & PR",
     categoryZh: "欣欣向榮活動策劃公關",
@@ -65,8 +56,8 @@ const slides = [
     btn2: "See Our Work", btn2Zh: "看我們的作品", btn2Link: "/companies/hsin-events",
   },
   {
-    img: heroCloudNine,
-    alt: "Historic UK university quadrangle — Cloud Nine College MBA pathways",
+    img: imgStudyCentre,
+    alt: "Adult learners in a Cloud Nine College MBA study session in Richmond, BC",
     kenburns: "animate-kenburns-3",
     category: "Cloud Nine College",
     categoryZh: "九霄學院",
@@ -96,17 +87,19 @@ type Featured = {
 const featured: Featured[] = [
   {
     id: "shinya",
-    img: heroShinya,
-    alt: "Shinya AI & Digital Solutions office sign",
+    img: imgShinya,
+    alt: "Business owner checking an automated order and follow-up dashboard",
     num: "01",
     headlineEn: "AI that runs the busywork, so owners can run the business.",
     headlineZh: "讓 AI 處理瑣事，老闆專心經營",
-    bodyEn: "Shinya builds custom AI systems for established companies — follow-ups, quotes, scheduling, reporting and customer replies that used to need extra staff. Websites, SEO, social media and branding are available as add-ons, all from one team.",
-    bodyZh: "欣曜為已在營運的企業量身打造 AI 系統：客戶跟進、報價、排程、報表與客服回覆，過去要多請人才做得完的事，現在交給系統。網站、SEO、社群與品牌設計也能一併處理，一個團隊全包。",
+    bodyEn: "Shinya builds custom AI systems for established companies, taking over the repetitive work that used to need extra staff. Here is what we typically automate:",
+    bodyZh: "欣曜為已在營運的企業量身打造 AI 系統，把過去要多請人才做得完的重複工作交給系統。我們常幫企業自動化的有：",
     points: [
-      { en: "Custom AI automation", zh: "量身打造 AI 自動化" },
-      { en: "AI boss assistant for owners", zh: "老闆的 AI 特助" },
-      { en: "Websites, SEO & marketing add-ons", zh: "網站、SEO 與行銷加購" },
+      { en: "Customer enquiries answered 24/7, leads logged automatically", zh: "客戶詢問 24 小時自動回覆，名單自動建檔" },
+      { en: "Quotes and invoices generated in minutes", zh: "報價單、發票幾分鐘自動產生" },
+      { en: "Bookings, reminders and follow-ups sent on time", zh: "預約、提醒、客戶跟進準時自動發出" },
+      { en: "Orders and inventory synced across systems", zh: "訂單與庫存跨系統自動同步" },
+      { en: "A weekly owner's report, without asking staff", zh: "每週老闆報表自動送到，不用問員工" },
     ],
     primary: { en: "Visit shinya.ai", zh: "前往 shinya.ai", to: "https://shinya.ai" },
     secondary: { en: "Learn more", zh: "了解更多", to: "/companies/shinya" },
@@ -114,7 +107,7 @@ const featured: Featured[] = [
   {
     id: "hsin-events",
     img: imgEvents,
-    alt: "Guests at an art exhibition opening organised by HSIN HSIN Events & PR",
+    alt: "Business networking reception planned by HSIN HSIN Events & PR",
     num: "02",
     headlineEn: "Launches, festivals and galas with a story worth telling.",
     headlineZh: "每一場活動，都值得被傳頌",
@@ -130,8 +123,8 @@ const featured: Featured[] = [
   },
   {
     id: "cloud-nine-college",
-    img: imgCloudNine,
-    alt: "Working professionals studying for an online MBA with Cloud Nine College",
+    img: imgOnlineMba,
+    alt: "Working professional attending an online MBA class from home after work",
     num: "03",
     headlineEn: "A UK-recognised MBA that fits around your career.",
     headlineZh: "配合你的工作節奏，完成英國認可的 MBA",
@@ -316,13 +309,8 @@ const Index = () => {
                     </div>
                   </div>
                   <div className={`lg:col-span-5 ${reverse ? "lg:order-1" : ""}`}>
-                    <div className="flex items-center gap-5 mb-8">
-                      <span className="font-display text-5xl md:text-6xl text-accent/80 leading-none">{f.num}</span>
-                      <div className="bg-background px-5 py-4 min-w-[140px] flex items-center justify-center">
-                        <img src={featuredLogos[f.id] || c.logo} alt={`${c.nameEn} logo`} className="h-10 md:h-12 w-auto max-w-[180px] object-contain" />
-                      </div>
-                    </div>
-                    <p className="text-accent/80 text-[11px] uppercase tracking-[0.3em] font-semibold mb-3">
+                    <span className="block font-display text-5xl md:text-6xl text-accent/80 leading-none mb-6">{f.num}</span>
+                    <p className="text-accent text-[12px] uppercase tracking-[0.3em] font-semibold mb-3">
                       {t(c.nameEn, c.nameZh)}
                     </p>
                     <h3 className="font-display text-2xl md:text-4xl text-primary-foreground leading-[1.15] mb-6">
@@ -331,8 +319,8 @@ const Index = () => {
                     <p className="text-primary-foreground/65 leading-[1.85] text-[15px] mb-8">{t(f.bodyEn, f.bodyZh)}</p>
                     <ul className="space-y-3 mb-10">
                       {f.points.map((p) => (
-                        <li key={p.en} className="flex items-center gap-3 text-primary-foreground/85 text-[15px]">
-                          <span className="w-5 h-[1px] bg-accent" />
+                        <li key={p.en} className="flex items-start gap-3 text-primary-foreground/85 text-[15px] leading-relaxed">
+                          <span className="w-5 h-[1px] bg-accent mt-[0.8em] shrink-0" />
                           {t(p.en, p.zh)}
                         </li>
                       ))}

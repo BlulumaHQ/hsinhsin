@@ -70,11 +70,12 @@
 
 @layer components {
   .hero-slide-overlay {
+    /* Lighter overlay (Dec 2026): only darken the text side so photos stay bright */
     background: linear-gradient(
-      135deg,
-      rgba(18, 20, 26, 0.70) 0%,
-      rgba(20, 22, 28, 0.45) 50%,
-      rgba(22, 24, 30, 0.25) 100%
+      90deg,
+      rgba(20, 22, 28, 0.68) 0%,
+      rgba(20, 22, 28, 0.42) 40%,
+      rgba(20, 22, 28, 0.0) 75%
     );
   }
 
