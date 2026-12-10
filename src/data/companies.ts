@@ -5,6 +5,7 @@ import logoLaPetiteElli from "@/assets/logo-la-petite-elli-new.png";
 import logoBluluma from "@/assets/logo-bluluma-new.png";
 import logoCloudNine from "@/assets/logo-cloud-nine-new.png";
 import logoShinya from "@/assets/logo-shinya-new.png";
+import logoSonykun from "@/assets/logo-sonykun-design.png";
 
 export interface Company {
   id: string;
@@ -211,6 +212,49 @@ const companiesData: Company[] = [
       "社區零售體驗",
     ],
     logo: logoLaPetiteElli,
+    external: "https://lapetiteelli.com",
+  },
+  {
+    id: "sonykun-design",
+    nameEn: "Sonykun Design",
+    nameZh: "Sonykun Design 設計工作室",
+    taglineEn: "Brand Identity & Websites for Small Businesses",
+    taglineZh: "為小企業打造品牌與網站",
+    descEn: "A Vancouver design studio creating logos, brand identities and websites for small businesses — over 20 years of hands-on work.",
+    descZh: "溫哥華設計工作室，為小企業設計 logo、品牌形象與網站，累積超過 20 年實戰經驗。",
+    categoryEn: "Creative",
+    categoryZh: "創意",
+    industryEn: "Brand Identity & Web Design",
+    industryZh: "品牌形象與網站設計",
+    location: "Vancouver, Canada",
+    overviewEn: "Sonykun Design is the family's independent design studio, led by Sony Lin. It helps small businesses look professional from day one, with logos, brand identities and websites that are built to bring in customers.",
+    overviewZh: "Sonykun Design 是家族旗下獨立的設計工作室，由 Sony Lin 主理，幫小企業從第一天就看起來專業：logo、品牌形象，以及真正能帶來客人的網站。",
+    detailEn: [
+      "For more than 20 years the studio has worked with restaurants, clinics, salons, realtors, trades and professional firms across Metro Vancouver, taking each project from first sketch to launch.",
+      "Clients work directly with the designer, in English or Chinese, and every website is built for mobile, search and clear calls to action, so the design keeps working after launch.",
+    ],
+    detailZh: [
+      "超過 20 年來，工作室服務過大溫地區的餐廳、診所、髮廊、地產經紀、工程與專業事務所，每個案子從第一張草圖一路做到上線。",
+      "客人直接跟設計師溝通，中英文都可以；每個網站都針對手機、搜尋和清楚的行動按鈕來做，上線後設計會持續幫生意工作。",
+    ],
+    servicesEn: [
+      "Logo & brand identity design",
+      "Website design & development",
+      "Business cards, menus & print design",
+      "Bilingual (English / Chinese) websites",
+      "SEO-ready site structure",
+      "Website care & updates",
+    ],
+    servicesZh: [
+      "Logo 與品牌形象設計",
+      "網站設計與開發",
+      "名片、菜單與印刷設計",
+      "中英雙語網站",
+      "SEO 友善的網站架構",
+      "網站維護與更新",
+    ],
+    logo: logoSonykun,
+    external: "https://sonykundesign.com",
   },
   {
     id: "bluluma",
@@ -328,7 +372,7 @@ const companiesData: Company[] = [
 
 // Display order across Homepage and Companies page (Dec 2026 repositioning):
 // featured brands first (Shinya, HSIN HSIN Events & PR, Cloud Nine), then the
-// wider family (Cambridge Art Center, La Petite Elli), then the founding heritage
+// wider family (Cambridge Art Center, La Petite Elli, Sonykun Design), then the founding heritage
 // business (Hsin Framing). Bluluma is credited in the footer only.
 const companyOrder = [
   "shinya",
@@ -336,6 +380,7 @@ const companyOrder = [
   "cloud-nine-college",
   "cambridge-art",
   "la-petite-elli",
+  "sonykun-design",
   "hsin-framing",
 ];
 

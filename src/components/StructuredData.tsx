@@ -31,7 +31,8 @@ const organizationSchema = {
     { "@type": "Organization", name: "HSIN HSIN Events & PR", alternateName: "欣欣向榮活動策劃公關", url: "https://hsinhsin.ca/companies/hsin-events" },
     { "@type": "EducationalOrganization", name: "Cloud Nine College", alternateName: "九霄學院", url: "https://hsinhsin.ca/cloud-nine-college" },
     { "@type": "Organization", name: "Cambridge Art Center", alternateName: "劍橋藝術中心", url: "https://hsinhsin.ca/companies/cambridge-art" },
-    { "@type": "Organization", name: "La Petite Elli Coffee & Tea", url: "https://hsinhsin.ca/companies/la-petite-elli" },
+    { "@type": "Organization", name: "La Petite Elli Coffee & Tea", url: "https://lapetiteelli.com" },
+    { "@type": "Organization", name: "Sonykun Design", url: "https://sonykundesign.com" },
   ],
 };
 

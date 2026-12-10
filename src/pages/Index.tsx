@@ -149,7 +149,7 @@ const featured: Featured[] = [
   },
 ];
 
-const familyIds = ["cambridge-art", "la-petite-elli"];
+const familyIds = ["cambridge-art", "la-petite-elli", "sonykun-design"];
 
 const isExternal = (to: string) => to.startsWith("http");
 
@@ -361,10 +361,10 @@ const Index = () => {
           <div className="max-w-2xl mb-14">
             <p className="label-accent mb-4">{t("More From the Family", "家族其他品牌")}</p>
             <h2 className="font-display text-3xl md:text-4xl text-foreground leading-[1.15]">
-              {t("Culture and lifestyle, close to home.", "文化與生活，貼近日常")}
+              {t("Culture, lifestyle and design, close to home.", "文化、生活與設計，貼近日常")}
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-border">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border">
             {family.map((c) => (
               <Link key={c.id} to={c.customPath || `/companies/${c.id}`} className="group bg-background p-8 md:p-12 flex flex-col">
                 <div className="h-20 flex items-center mb-8">
