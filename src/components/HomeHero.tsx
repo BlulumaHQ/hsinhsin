@@ -12,7 +12,7 @@ import imgStudyCentre from "@/assets/cloud-nine-mba-study-centre-richmond.webp";
 
 // header is fixed h-16 / md:h-20 and <main> is padded by the same amount, so the hero starts below it
 const HERO_H =
-  "h-[max(460px,min(560px,calc(100svh-184px)))] md:h-[min(70svh,640px)] lg:h-[max(480px,min(80svh,750px,calc(100svh-190px)))]";
+  "h-[max(440px,min(560px,calc(100svh-184px)))] md:h-[min(70svh,640px)] lg:h-[max(460px,min(80svh,750px,calc(100svh-144px)))]";
 
 const PANEL = "hsl(30 8% 15%)"; // brand primary (earth)
 const WARM = "hsl(22 18% 62%)"; // brand warm-light, lifted for contrast on the dark panel
@@ -134,7 +134,7 @@ function DesignedSplit({ zh, t }: { zh: boolean; t: (en: string, zh: string) => 
             primary={{ to: "#brands", label: t("Explore Our Brands", "認識旗下品牌") }}
             secondary={{ to: "/founder", label: t("Our Story", "我們的故事") }}
           />
-          <p data-hero-in className="font-display text-2xl text-primary-foreground/50 md:hidden">1995</p>
+          <p data-hero-in className="font-display text-2xl text-primary-foreground/50 md:hidden [@media(max-height:700px)]:hidden">1995</p>
         </div>
       </div>
     </div>
