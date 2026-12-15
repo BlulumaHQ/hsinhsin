@@ -1,18 +1,17 @@
-import { useState, useEffect, useCallback, type ReactNode } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { companies } from "@/data/companies";
 import Layout from "@/components/Layout";
 import SEO from "@/components/SEO";
 import StructuredData from "@/components/StructuredData";
+import HomeHero from "@/components/HomeHero";
 import { ArrowRight } from "lucide-react";
 
-import heroGroup from "@/assets/vancouver-false-creek-hsinhsin-family-enterprise.webp";
 import imgShinya from "@/assets/shinya-ai-automation-business-owner-vancouver.webp";
-import imgEvents from "@/assets/hsinhsin-events-business-networking-reception-vancouver.webp";
-import imgStudyCentre from "@/assets/cloud-nine-mba-study-centre-richmond.webp";
-import imgOnlineMba from "@/assets/cloud-nine-online-mba-study-at-home.webp";
 import imgHeritage from "@/assets/hero-slide-2-new.webp";
+import imgEvents from "@/assets/hsinhsin-events-business-networking-reception-vancouver.webp";
+import imgOnlineMba from "@/assets/cloud-nine-online-mba-study-at-home.webp";
 import logoShinyaSmall from "@/assets/logo-shinya-small.png";
 import logoEventsSmall from "@/assets/logo-hsin-pr-small.png";
 import logoCloudNineSmall from "@/assets/logo-cloud-nine-small.png";
@@ -23,61 +22,6 @@ const featuredLogos: Record<string, string> = {
   "cloud-nine-college": logoCloudNineSmall,
 };
 
-
-const slides = [
-  {
-    img: heroGroup,
-    alt: "Downtown Vancouver and False Creek on a sunny day — home of the HSIN HSIN family enterprise",
-    kenburns: "animate-kenburns-3",
-    category: "HSIN HSIN Family Enterprise · Since 1995",
-    categoryZh: "欣欣企業 · 1995 年創立",
-    headline: "One Family. Brands Built to Last.",
-    headlineZh: "一個家族，經營長久的品牌",
-    sub: "From a Vancouver framing studio to a family of brands in AI technology, events, education and culture.",
-    subZh: "從溫哥華的畫框工作室出發，發展成橫跨 AI 科技、活動策劃、教育與文化的家族品牌。",
-    btn1: "Explore Our Brands", btn1Zh: "認識旗下品牌", btn1Link: "#brands",
-    btn2: "Our Story", btn2Zh: "我們的故事", btn2Link: "/founder",
-  },
-  {
-    img: imgShinya,
-    alt: "Vancouver business owner reviewing automated orders and follow-ups on her laptop",
-    kenburns: "animate-kenburns-1",
-    category: "Shinya AI & Digital Solutions",
-    categoryZh: "欣曜智能科技",
-    headline: "Your Business Runs. Now It Can Run Itself.",
-    headlineZh: "公司在運轉，現在它能自己跑",
-    sub: "Custom AI automation that cuts admin hours and staffing costs for established business owners.",
-    subZh: "為企業主量身打造 AI 自動化，省下行政時間與人力成本。",
-    btn1: "Visit shinya.ai", btn1Zh: "前往 shinya.ai", btn1Link: "https://shinya.ai",
-    btn2: "About Shinya", btn2Zh: "了解欣曜", btn2Link: "/companies/shinya",
-  },
-  {
-    img: imgEvents,
-    alt: "Guests networking at a Chinese-Canadian business reception organised by HSIN HSIN Events & PR",
-    kenburns: "animate-kenburns-2",
-    category: "HSIN HSIN Events & PR",
-    categoryZh: "欣欣向榮活動策劃公關",
-    headline: "Events People Remember",
-    headlineZh: "讓人記得的活動",
-    sub: "Brand launches, cultural festivals, corporate galas and PR, planned end to end.",
-    subZh: "品牌發表、文化節慶、企業晚宴與公關，一手包辦。",
-    btn1: "Plan Your Event", btn1Zh: "策劃你的活動", btn1Link: "/contact",
-    btn2: "See Our Work", btn2Zh: "看我們的作品", btn2Link: "/companies/hsin-events",
-  },
-  {
-    img: imgStudyCentre,
-    alt: "Adult learners in a Cloud Nine College MBA study session in Richmond, BC",
-    kenburns: "animate-kenburns-3",
-    category: "Cloud Nine College",
-    categoryZh: "九霄學院",
-    headline: "A UK MBA, Without Leaving Your Career",
-    headlineZh: "不用停下工作，也能拿英國 MBA",
-    sub: "Online MBA and UK university pathways for working professionals.",
-    subZh: "專為在職人士設計的線上 MBA 與英國大學銜接課程。",
-    btn1: "Free MBA Consultation", btn1Zh: "免費 MBA 諮詢", btn1Link: "/cloud-nine-college",
-    btn2: "Explore Programs", btn2Zh: "探索課程", btn2Link: "/cloud-nine-college",
-  },
-];
 
 type Featured = {
   id: string;
@@ -162,28 +106,6 @@ const CtaLink = ({ to, children, className }: { to: string; children: ReactNode;
 
 const Index = () => {
   const { t } = useLanguage();
-  const navigate = useNavigate();
-  const [current, setCurrent] = useState(0);
-
-  const next = useCallback(() => setCurrent((c) => (c + 1) % slides.length), []);
-
-  useEffect(() => {
-    const id = setInterval(next, 7000);
-    return () => clearInterval(id);
-  }, [next, current]);
-
-  const go = (to: string) => {
-    if (isExternal(to)) {
-      window.open(to, "_blank", "noopener,noreferrer");
-    } else if (to.startsWith("#")) {
-      document.getElementById(to.slice(1))?.scrollIntoView({ behavior: "smooth" });
-    } else {
-      navigate(to);
-      window.scrollTo(0, 0);
-    }
-  };
-
-  const slide = slides[current];
   const byId = (id: string) => companies.find((c) => c.id === id);
   const family = familyIds.map(byId).filter(Boolean) as typeof companies;
   const framing = byId("hsin-framing");
@@ -197,74 +119,8 @@ const Index = () => {
       />
       <StructuredData />
 
-      {/* ═══════════ HERO SLIDER ═══════════ */}
-      <section className="relative h-screen min-h-[620px] max-h-[1000px] flex items-center overflow-hidden">
-        {slides.map((s, i) => (
-          <div
-            key={i}
-            aria-hidden={i !== current}
-            className={`absolute inset-0 transition-opacity duration-[1500ms] ease-in-out ${i === current ? "opacity-100" : "opacity-0"}`}
-          >
-            <img
-              src={s.img}
-              alt={s.alt}
-              loading={i === 0 ? "eager" : "lazy"}
-              fetchPriority={i === 0 ? "high" : "auto"}
-              className={`absolute inset-0 w-full h-full object-cover ${s.kenburns}`}
-            />
-          </div>
-        ))}
-        <div className="absolute inset-0 hero-slide-overlay" />
-
-        <div className="relative z-10 section-container w-full">
-          <div className="max-w-2xl" key={current}>
-            <p className="label-accent text-accent/90 mb-4 drop-shadow">
-              {t(slide.category, slide.categoryZh)}
-            </p>
-            {current === 0 ? (
-              <h1 className="font-display text-4xl md:text-6xl lg:text-7xl text-primary-foreground font-medium leading-[1.05] tracking-tight drop-shadow-lg">
-                {t(slide.headline, slide.headlineZh)}
-              </h1>
-            ) : (
-              <p className="font-display text-4xl md:text-6xl lg:text-7xl text-primary-foreground font-medium leading-[1.05] tracking-tight drop-shadow-lg">
-                {t(slide.headline, slide.headlineZh)}
-              </p>
-            )}
-            <p className="text-primary-foreground/75 mt-6 text-[15px] md:text-base leading-relaxed max-w-lg font-light drop-shadow">
-              {t(slide.sub, slide.subZh)}
-            </p>
-            <div className="flex flex-wrap items-center gap-4 mt-10">
-              <button onClick={() => go(slide.btn1Link)} className="btn-primary bg-accent text-accent-foreground hover:bg-warm-dark">
-                {t(slide.btn1, slide.btn1Zh)}
-              </button>
-              <button
-                onClick={() => go(slide.btn2Link)}
-                className="btn-outline text-primary-foreground/80 border-primary-foreground/30 hover:text-primary-foreground hover:border-primary-foreground/60"
-              >
-                {t(slide.btn2, slide.btn2Zh)}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div className="absolute bottom-10 left-0 right-0 z-10">
-          <div className="section-container flex items-center gap-6">
-            {slides.map((s, i) => (
-              <button
-                key={i}
-                onClick={() => setCurrent(i)}
-                className="group flex flex-col items-start gap-2 text-left"
-                aria-label={t(`Show ${s.category}`, `顯示 ${s.categoryZh}`)}
-              >
-                <span className={`block transition-all duration-500 ${i === current ? "w-12 h-[2px] bg-accent" : "w-6 h-[1px] bg-primary-foreground/30 group-hover:bg-primary-foreground/60"}`} />
-                <span className={`hidden md:block text-[10px] tracking-[0.2em] uppercase transition-colors ${i === current ? "text-primary-foreground/80" : "text-primary-foreground/30"}`}>
-                  {i === 0 ? t("HSIN HSIN", "欣欣企業") : t(s.category, s.categoryZh)}
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* ═══════════ HERO (Hero工廠 H04 Split Screen) ═══════════ */}
+      <HomeHero />
 
       {/* ═══════════ WHO WE ARE ═══════════ */}
       <section className="py-24 md:py-32">
