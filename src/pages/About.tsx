@@ -4,7 +4,7 @@ import Layout from "@/components/Layout";
 import PageHero from "@/components/PageHero";
 import SEO from "@/components/SEO";
 import { ArrowRight } from "lucide-react";
-import aboutImg from "@/assets/about-us-hero.webp";
+import aboutImg from "@/assets/hsinhsin-family-framing-heritage-gilded-frames.webp";
 
 const timelineItems = [
   { year: "1995", en: "Family enterprise established in Vancouver, Canada", zh: "家族企業在加拿大溫哥華成立" },
@@ -38,7 +38,10 @@ const About = () => {
               <div className="overflow-hidden">
                 <img
                   src={aboutImg}
-                  alt={t("HSIN HSIN family enterprise team and brand presentation", "欣欣家族企業團隊與品牌展示")}
+                  alt={t("Gilded picture frames leaning against a wall, the framing craft the HSIN HSIN family enterprise began with", "靠牆擺放的鍍金畫框，欣欣家族企業起家的畫框工藝")}
+                  width={1280}
+                  height={720}
+                  loading="lazy"
                   className="w-full h-auto object-cover"
                 />
               </div>
