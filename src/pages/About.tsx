@@ -4,7 +4,7 @@ import Layout from "@/components/Layout";
 import PageHero from "@/components/PageHero";
 import SEO from "@/components/SEO";
 import { ArrowRight } from "lucide-react";
-import aboutImg from "@/assets/about-us-hero.webp";
+import aboutImg from "@/assets/about-us-workshop.webp";
 
 const timelineItems = [
   { year: "1995", en: "Family enterprise established in Vancouver, Canada", zh: "家族企業在加拿大溫哥華成立" },
@@ -38,7 +38,7 @@ const About = () => {
               <div className="overflow-hidden">
                 <img
                   src={aboutImg}
-                  alt={t("HSIN HSIN family enterprise team and brand presentation", "欣欣家族企業團隊與品牌展示")}
+                  alt={t("HSIN HSIN picture framing workshop with finished gilded frames and hand tools", "欣欣畫框工坊：成品金色畫框與手工工具")}
                   className="w-full h-auto object-cover"
                 />
               </div>
