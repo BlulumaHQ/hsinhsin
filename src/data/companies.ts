@@ -1,11 +1,11 @@
-import logoHsinFraming from "@/assets/logo-hsin-framing-new.png";
-import logoCambridgeArt from "@/assets/logo-cambridge-art-new.png";
-import logoHsinPr from "@/assets/logo-hsin-pr-new.png";
-import logoLaPetiteElli from "@/assets/logo-la-petite-elli-new.png";
-import logoBluluma from "@/assets/logo-bluluma-new.png";
-import logoCloudNine from "@/assets/logo-cloud-nine-new.png";
-import logoShinya from "@/assets/logo-shinya-new.png";
-import logoSonykun from "@/assets/logo-sonykun-design.png";
+import logoHsinFraming from "@/assets/logo-hsin-framing-new.webp";
+import logoCambridgeArt from "@/assets/logo-cambridge-art-new.webp";
+import logoHsinPr from "@/assets/logo-hsin-pr-new.webp";
+import logoLaPetiteElli from "@/assets/logo-la-petite-elli-new.webp";
+import logoBluluma from "@/assets/logo-bluluma-new.webp";
+import logoCloudNine from "@/assets/logo-cloud-nine-new.webp";
+import logoShinya from "@/assets/logo-shinya-new.webp";
+import logoSonykun from "@/assets/logo-sonykun-design.webp";
 
 export interface Company {
   id: string;

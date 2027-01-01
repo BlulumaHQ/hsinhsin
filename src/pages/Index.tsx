@@ -82,7 +82,7 @@ function Feature({ b, flip, light }: { b: Brand; flip: boolean; light: boolean }
         </ul>
         <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
           <Go href={b.primary.href} className={`btn ${light ? "btn-indigo" : "btn-bronze"}`}>{t(b.primary.label)}</Go>
-          <Go href={b.secondary.href} className={`ulink text-[17px] ${light ? "text-ink" : "text-bronze-l"}`}>{t(b.secondary.label)}</Go>
+          <Go href={b.secondary.href} className={`ulink text-[17px] ${light ? "text-ink" : "text-bronze-l"}`}>{t(b.secondary.label)}{b.secondary.label.en === "Learn more" && <span className="sr-only">{t({ en: " about ", zh: "：" })}{t(b.name)}</span>}</Go>
         </div>
       </div>
     </section>
@@ -102,7 +102,7 @@ function Family() {
                 <span className="flex h-[92px] items-center"><img src={c.logo} alt={t(c.name)} width={c.logoW} height={c.logoH} loading="lazy" className={c.logoH > c.logoW * 0.8 ? "h-[92px] w-auto mix-blend-multiply" : "h-auto w-[190px] mix-blend-multiply"} /></span>
                 <h3 className="mt-8 text-[28px]">{t(c.name)}</h3>
                 <p className="mt-3 flex-1 text-[17px]">{t(c.desc)}</p>
-                <span className="ulink mt-6 self-start text-[17px]">{t({ en: "Learn more", zh: "了解更多" })}</span>
+                <span className="ulink mt-6 self-start text-[17px]">{t({ en: "Learn more", zh: "了解更多" })}<span className="sr-only">{t({ en: " about ", zh: "：" })}{t(c.name)}</span></span>
               </Go>
             </li>
           ))}

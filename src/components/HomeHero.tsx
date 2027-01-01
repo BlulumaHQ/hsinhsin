@@ -17,10 +17,10 @@ export function Hero() {
           <span className="block text-bronze-l">{t({ en: "Brands built to last.", zh: "經營長久的品牌" })}</span>
         </h1>
         <p className="mt-6 max-w-[40ch] text-[18px] leading-[1.6] text-white/85">
-          {t({ en: "From a Vancouver framing studio to a family of brands in AI technology, events, education and culture.", zh: "從溫哥華的畫框工作室出發，發展成橫跨 AI 科技、活動策劃、教育與文化的家族品牌。" })}
+          {t({ en: "AI that takes busywork off your team, events planned from concept to press, and an online MBA. Three Vancouver brands, one family to call.", zh: "幫公司用 AI 處理重複工作、策劃一場活動，或進修線上 MBA。溫哥華三個品牌，找我們一家就好。" })}
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href="#contact" className="btn btn-bronze">{t({ en: "Contact us", zh: "聯絡我們" })}</a>
+          <a href="#contact" className="btn btn-bronze">{t({ en: "Tell us what you need", zh: "告訴我們你的需要" })}</a>
           <a href="#story" className="btn btn-line-l">{t({ en: "Our story", zh: "我們的故事" })}</a>
         </div>
       </div>
