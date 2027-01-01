@@ -79,7 +79,7 @@ const Footer = () => {
           </p>
           <p className="text-primary-foreground/25 text-[11px] tracking-wider">
             Web Design by{" "}
-            <a href="https://bluluma.com" target="_blank" rel="noopener noreferrer" className="text-accent/70 hover:text-accent transition-colors">
+            <a href="https://bluluma.com" target="_blank" rel="nofollow noopener noreferrer" className="text-accent/70 hover:text-accent transition-colors">
               Bluluma Design
             </a>
           </p>
