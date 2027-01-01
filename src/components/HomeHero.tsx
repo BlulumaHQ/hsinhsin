@@ -27,7 +27,7 @@ export function Hero() {
       <div className="trio sm:max-lg:h-[460px]" style={{ ["--cols" as string]: BRANDS3.map((_, i) => (i === on ? "1.7fr" : "1fr")).join(" ") }}>
         {BRANDS3.map((b, i) => (
           <a key={b.id} href={`#${b.id}`} className="trio-p" onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)} style={{ ["--pos" as string]: POS[i] }}>
-            <img src={b.img} alt={t(b.alt)} width={1200} height={670} />
+            <img src={b.img} alt={t(b.alt)} width={1200} height={670} {...(i === 0 ? { fetchpriority: "high" } : {})} />
             <span className="trio-t"><b>{t(b.short)}</b><span>{t(b.kind)}</span></span>
           </a>
         ))}

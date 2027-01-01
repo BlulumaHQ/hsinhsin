@@ -5,7 +5,7 @@ import StructuredData from "@/components/StructuredData";
 import Go from "@/components/Go";
 import { Hero } from "@/components/HomeHero";
 import { Mark } from "@/components/Logo";
-import boothImg from "@/assets/founder-heritage.jpg";
+import boothImg from "@/assets/founder-heritage.webp";
 import emilyImg from "@/assets/emily-lin.webp";
 import { ABOUT, BRANDS3, ENQUIRY_TYPES, FACTS, FAMILY, HERITAGE, QUOTE, type Brand } from "@/lib/facts";
 import { useLang } from "@/lib/i18n";

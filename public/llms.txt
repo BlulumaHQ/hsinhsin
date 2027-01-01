@@ -1,0 +1,19 @@
+# HSIN HSIN 欣欣企業
+
+> HSIN HSIN is a family enterprise in Vancouver, Canada, founded in 1995 by the Lin family as a picture framing studio. Today it runs brands in AI automation, events, education, art and lifestyle. The site is in English and Traditional Chinese.
+
+## Main brands
+- [Shinya AI & Digital Solutions 欣曜智能科技](https://shinya.ai): custom AI automation for business owners
+- [HSIN HSIN Events & PR 欣欣向榮活動策劃公關](https://hsinhsin.ca/companies/hsin-events): corporate and cultural events, public relations
+- [Cloud Nine College 九霄學院](https://hsinhsin.ca/cloud-nine-college): UK online MBA pathways and application guidance
+
+## Other family brands
+- [Cambridge Art Center 劍橋藝術中心](https://hsinhsin.ca/companies/cambridge-art)
+- [La Petite Elli](https://lapetiteelli.com)
+- [Sonykun Design](https://sonykundesign.com)
+
+## Pages
+- [About](https://hsinhsin.ca/about)
+- [Founder story](https://hsinhsin.ca/founder)
+- [Contact](https://hsinhsin.ca/contact): info@hsinhsin.ca
+- [中文版](https://hsinhsin.ca/zh)

@@ -1,27 +1,26 @@
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
-
-type Language = "en" | "zh";
+import { createContext, useContext, useEffect, ReactNode } from "react";
+import { langFromPath, localPath, neutralPath, type Lang } from "@/lib/locale";
 
 interface LanguageContextType {
-  lang: Language;
-  setLang: (lang: Language) => void;
+  lang: Lang;
+  setLang: (lang: Lang) => void;
   t: (en: string, zh: string) => string;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [lang, setLang] = useState<Language>("en");
+// Each language has its own address (/about and /zh/about) so Google and AI search can read both.
+export const LanguageProvider = ({ children, initialLang }: { children: ReactNode; initialLang?: Lang }) => {
+  const lang = initialLang ?? langFromPath(window.location.pathname);
   useEffect(() => {
     document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
     document.documentElement.dataset.lang = lang;
   }, [lang]);
+  const setLang = (to: Lang) => {
+    if (to !== lang) window.location.assign(localPath(neutralPath(window.location.pathname), to) + window.location.hash);
+  };
   const t = (en: string, zh: string) => (lang === "en" ? en : zh);
-  return (
-    <LanguageContext.Provider value={{ lang, setLang, t }}>
-      {children}
-    </LanguageContext.Provider>
-  );
+  return <LanguageContext.Provider value={{ lang, setLang, t }}>{children}</LanguageContext.Provider>;
 };
 
 export const useLanguage = () => {
