@@ -51,7 +51,7 @@ const PortfolioCard = ({ company }: { company: Company }) => {
         <h3 className="font-display text-2xl text-foreground leading-tight mb-2">
           {t(company.nameEn, company.nameZh)}
         </h3>
-        <p className="text-[12px] tracking-[0.08em] uppercase text-muted-foreground/70 mb-5">
+        <p className="text-base text-muted-foreground mb-5">
           {t(company.industryEn, company.industryZh)}
         </p>
         <p className="text-muted-foreground leading-[1.75] text-[14px] mb-8 flex-1">
@@ -59,10 +59,10 @@ const PortfolioCard = ({ company }: { company: Company }) => {
         </p>
 
         <div className="flex items-center justify-between pt-6 border-t border-border/40">
-          <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground/70">
+          <span className="inline-flex items-center gap-1 text-base text-muted-foreground">
             <MapPin size={11} /> {company.location}
           </span>
-          <span className="inline-flex items-center gap-1.5 text-accent text-[11px] font-medium tracking-[0.12em] uppercase group-hover:gap-3 transition-all">
+          <span className="inline-flex items-center gap-1.5 text-accent text-base font-medium group-hover:gap-3 transition-all">
             {t("Learn More", "了解更多")} <ArrowRight size={12} />
           </span>
         </div>
@@ -106,7 +106,7 @@ const Companies = () => {
             </div>
             <div className="lg:col-span-4">
               <div className="divider-accent mb-6" />
-              <p className="text-muted-foreground leading-[1.8] text-[15px]">
+              <p className="text-muted-foreground leading-[1.8] text-[17px]">
                 {t(
                   "A collection of independent brands, ventures, and long-term projects across education, investment, design, culture, and lifestyle.",
                   "一系列獨立品牌、企業與長期項目，橫跨教育、投資、設計、文化與生活方式領域。"
@@ -122,7 +122,7 @@ const Companies = () => {
                 <Icon size={22} className="text-accent shrink-0" strokeWidth={1.25} />
                 <div>
                   <div className="font-display text-3xl text-foreground leading-none mb-1.5">{value}</div>
-                  <div className="text-[11px] tracking-[0.14em] uppercase text-muted-foreground">{label}</div>
+                  <div className="text-base text-muted-foreground">{label}</div>
                 </div>
               </div>
             ))}
@@ -134,7 +134,7 @@ const Companies = () => {
       <section className="sticky top-[72px] z-20 bg-background/95 backdrop-blur border-b border-border/40">
         <div className="section-container py-5">
           <div className="flex items-center gap-3 overflow-x-auto scrollbar-none">
-            <span className="text-[11px] tracking-[0.14em] uppercase text-muted-foreground/70 mr-3 shrink-0">
+            <span className="text-base text-muted-foreground mr-3 shrink-0">
               {t("Filter", "篩選")}
             </span>
             {FILTERS.map((f) => {
@@ -143,7 +143,7 @@ const Companies = () => {
                 <button
                   key={f.value}
                   onClick={() => setFilter(f.value)}
-                  className={`shrink-0 px-4 py-2 text-[12px] tracking-[0.08em] uppercase transition-all border ${
+                  className={`shrink-0 px-4 py-2 text-base transition-all border ${
                     active
                       ? "bg-foreground text-background border-foreground"
                       : "bg-transparent text-muted-foreground border-border/60 hover:border-foreground/40 hover:text-foreground"
@@ -184,7 +184,7 @@ const Companies = () => {
               "建立跨世代的永續企業。"
             )}
           </h2>
-          <p className="text-muted-foreground leading-[1.85] text-[15px] mb-10">
+          <p className="text-muted-foreground leading-[1.85] text-[17px] mb-10">
             {t(
               "HSIN HSIN Family Office develops, invests in, and operates a diversified portfolio of independent businesses. Each venture is built to stand on its own — guided by craftsmanship, cultural depth, and a long-term horizon.",
               "欣欣家族辦公室發展、投資並經營多元化的獨立企業組合。每一項事業皆能獨立運營 — 以工藝、文化深度與長期視野為指引。"
@@ -192,7 +192,7 @@ const Companies = () => {
           </p>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 text-accent text-[12px] font-medium tracking-[0.14em] uppercase hover:gap-3 transition-all"
+            className="inline-flex items-center gap-2 text-accent text-base font-medium hover:gap-3 transition-all"
           >
             {t("Partner with HSIN HSIN", "與欣欣合作")} <ArrowRight size={13} />
           </Link>

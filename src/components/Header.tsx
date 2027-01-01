@@ -1,107 +1,70 @@
-import { useState, useEffect } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useLanguage } from "@/contexts/LanguageContext";
-import { Menu, X } from "lucide-react";
-import logoImg from "@/assets/logo-hsinhsin-new.png";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { MENU, MORE } from "@/lib/facts";
+import { useLang } from "@/lib/i18n";
+import { Logo } from "@/components/Logo";
 
-const Header = () => {
-  const { lang, setLang, t } = useLanguage();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const navItems = [
-    { path: "/", labelEn: "Home", labelZh: "首頁" },
-    { path: "/about", labelEn: "About", labelZh: "關於" },
-    { path: "/companies", labelEn: "Companies", labelZh: "企業" },
-    { path: "/founder", labelEn: "Our Story", labelZh: "故事" },
-    { path: "/community", labelEn: "Community", labelZh: "社區" },
-    { path: "/insights", labelEn: "Insights", labelZh: "觀點" },
-    { path: "/contact", labelEn: "Contact", labelZh: "聯繫" },
-  ];
-
-  const handleNavClick = (path: string) => {
-    setMenuOpen(false);
-    navigate(path);
-    window.scrollTo(0, 0);
-  };
-
+function LangSwitch() {
+  const { lang, setLang } = useLang();
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-[#2e2c2a] backdrop-blur-md shadow-lg"
-          : "bg-primary/90 backdrop-blur-sm"
-      }`}
+    <button
+      onClick={() => setLang(lang === "en" ? "zh" : "en")}
+      className="grid h-11 min-w-11 place-items-center rounded-full border border-white/30 px-3 text-[15px] font-semibold text-white transition-colors hover:border-bronze-l hover:text-bronze-l"
+      aria-label={lang === "en" ? "切換至中文" : "Switch to English"}
+      lang={lang === "en" ? "zh-Hant" : "en"}
     >
-      <div className="section-container flex items-center justify-between h-16 md:h-20">
-        <button onClick={() => handleNavClick("/")} className="flex items-center">
-          <img src={logoImg} alt="HSIN HSIN" className="h-[42px] md:h-[56px] w-auto" />
-        </button>
+      {lang === "en" ? "中文" : "EN"}
+    </button>
+  );
+}
 
-        {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-1">
-          {navItems.map((item) => (
-            <button
-              key={item.path}
-              onClick={() => handleNavClick(item.path)}
-              className={`relative px-4 py-2 text-[13px] font-medium tracking-[0.08em] uppercase transition-all duration-300 ${
-                location.pathname === item.path
-                  ? "text-accent"
-                  : "text-primary-foreground/70 hover:text-primary-foreground"
-              }`}
-            >
-              {t(item.labelEn, item.labelZh)}
-              {location.pathname === item.path && (
-                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-[1.5px] bg-accent" />
-              )}
-            </button>
+// Header: indigo bar so the bronze logo reads; logo 60px desktop / 42px phone, shrink-0.
+// Language switch sits outside the menu button.
+const Header = () => {
+  const { t } = useLang();
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [pathname]);
+    const [solid, setSolid] = useState(false);
+  useEffect(() => {
+    const on = () => setSolid(scrollY > 12);
+    on();
+    addEventListener("scroll", on, { passive: true });
+    return () => removeEventListener("scroll", on);
+  }, []);
+  return (
+    <header className={`sticky top-0 z-40 bg-indigo text-white transition-shadow duration-300 ${solid || open ? "shadow-[0_12px_30px_-18px_rgba(0,0,0,.7)]" : ""}`}>
+      <div className="wrap flex h-[64px] items-center justify-between gap-4 md:h-[88px]">
+        <Link to="/" className="flex h-[42px] shrink-0 items-center no-underline md:h-[60px]" aria-label={t({ en: "HSIN HSIN 欣欣企業, home", zh: "欣欣企業 首頁" })}>
+          <Logo className="h-full" />
+        </Link>
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
+          {MENU.map((m) => (
+            <Link key={m.href} to={m.href} aria-current={pathname === m.href ? "page" : undefined} className={`text-[17px] no-underline transition-colors hover:text-bronze-l ${pathname === m.href ? "text-bronze-l" : "text-white/90"}`}>{t(m.label)}</Link>
           ))}
-          <button
-            onClick={() => setLang(lang === "en" ? "zh" : "en")}
-            className="text-primary-foreground/50 hover:text-primary-foreground text-[12px] font-medium ml-3 border border-primary-foreground/15 px-3 py-1.5 rounded-sm tracking-wider transition-all"
-          >
-            {lang === "en" ? "中文" : "EN"}
-          </button>
         </nav>
-
-        {/* Mobile */}
-        <div className="flex items-center gap-3 lg:hidden">
+        <div className="flex items-center gap-2 md:gap-4">
+          <LangSwitch />
+          <Link to="/contact" className="btn btn-bronze !min-h-[44px] !px-5 !text-[15px] max-md:hidden">{t({ en: "Get in touch", zh: "聯繫我們" })}</Link>
           <button
-            onClick={() => setLang(lang === "en" ? "zh" : "en")}
-            className="text-primary-foreground/50 text-[11px] font-medium border border-primary-foreground/15 px-2.5 py-1 rounded-sm"
+            className="grid h-11 w-11 place-items-center lg:hidden"
+            aria-label={open ? t({ en: "Close menu", zh: "關閉選單" }) : t({ en: "Open menu", zh: "開啟選單" })}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
           >
-            {lang === "en" ? "中文" : "EN"}
-          </button>
-          <button onClick={() => setMenuOpen(!menuOpen)} className="text-primary-foreground/80">
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            <span className="relative block h-3.5 w-6" aria-hidden="true">
+              <span className={`absolute left-0 top-0 h-[2px] w-6 bg-white transition-transform duration-300 ${open ? "translate-y-[6px] rotate-45" : ""}`} />
+              <span className={`absolute left-0 top-3 h-[2px] w-6 bg-bronze-l transition-transform duration-300 ${open ? "-translate-y-[6px] -rotate-45" : ""}`} />
+            </span>
           </button>
         </div>
       </div>
-
-      {/* Mobile Nav */}
-      {menuOpen && (
-        <nav className="lg:hidden bg-primary/98 backdrop-blur-md border-t border-primary-foreground/5 pb-6">
-          {navItems.map((item) => (
-            <button
-              key={item.path}
-              onClick={() => handleNavClick(item.path)}
-              className={`block w-full text-left px-8 py-3 text-[13px] tracking-[0.08em] uppercase transition-colors ${
-                location.pathname === item.path
-                  ? "text-accent"
-                  : "text-primary-foreground/60 hover:text-primary-foreground"
-              }`}
-            >
-              {t(item.labelEn, item.labelZh)}
-            </button>
+      {open && (
+        <nav className="wrap border-t border-white/10 pb-7 pt-2 lg:hidden" aria-label="Mobile">
+          {[...MENU, ...MORE].map((m) => (
+            <Link key={m.href} to={m.href} className="block border-b border-white/10 py-4 font-display text-[26px] leading-tight text-white no-underline">{t(m.label)}</Link>
           ))}
+          <Link to="/contact" onClick={() => setOpen(false)} className="btn btn-bronze mt-5 w-full">{t({ en: "Get in touch", zh: "聯繫我們" })}</Link>
         </nav>
       )}
     </header>

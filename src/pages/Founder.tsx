@@ -59,7 +59,7 @@ const Founder = () => {
                 {t("The Lin Family Legacy", "林氏家族傳承")}
               </h2>
               <div className="divider-accent mb-8" />
-              <div className="space-y-5 text-muted-foreground leading-[1.8] text-[15px]">
+              <div className="space-y-5 text-muted-foreground leading-[1.8] text-[17px]">
                 <p>{t("The story of HSIN HSIN begins with the founding generation of the Lin family, who established the business in Vancouver, Canada in 1995 with a commitment to craftsmanship, integrity, and long-term relationships.", "欣欣的故事始於林氏家族的創始一代，他們於 1995 年在溫哥華創立了這家企業，秉持工藝精神、誠信經營與長期關係的承諾。")}</p>
                 <p>{t("What began as a small family operation rooted in traditional craftsmanship gradually evolved into a diversified enterprise connecting art, culture, education, and lifestyle businesses.", "最初只是一個植根於傳統工藝的小型家族事業，逐步發展成為一個連結藝術、文化、教育與生活方式的多元化企業。")}</p>
                 <p>{t("From the earliest days, the family believed that craftsmanship was not only about making objects, but about preserving beauty, culture, and meaning.", "從創業之初，家族便深信工藝不僅在於製作物品，更在於保存美感、文化與意義。")}</p>
@@ -79,12 +79,12 @@ const Founder = () => {
                 <img src={ceoImg} alt="Emily Lin, CEO of HH Nexus Capital" className="w-full h-auto object-cover" />
               </div>
               <h2 className="font-display text-3xl text-primary-foreground">Emily Lin</h2>
-              <p className="text-accent/70 text-[11px] uppercase tracking-[0.2em] font-sans font-semibold mt-2">
+              <p className="text-accent/70 text-base font-sans font-semibold mt-2">
                 {t("CEO · HH Nexus Capital", "CEO · 衡寰國際資本")}
               </p>
-              <p className="text-primary-foreground/30 text-xs mt-1.5">Vancouver, BC, Canada</p>
+              <p className="text-primary-foreground/85 text-base mt-1.5">Vancouver, BC, Canada</p>
             </div>
-            <div className="lg:col-span-8 space-y-5 text-primary-foreground/55 leading-[1.9] text-[15px]">
+            <div className="lg:col-span-8 space-y-5 text-primary-foreground/85 leading-[1.9] text-[17px]">
               <h3 className="font-display text-2xl text-primary-foreground mb-2">{t("Emily Lin 林欣怡", "Emily Lin 林欣怡")}</h3>
               <p className="text-accent/80 italic font-display text-lg mb-4">
                 {t(
@@ -114,7 +114,7 @@ const Founder = () => {
               <h3 className="font-display text-xl text-primary-foreground mb-8">{t("Current Positions", "現任職務")}</h3>
               <ul className="space-y-3">
                 {roles.map((role, i) => (
-                  <li key={i} className="flex items-start gap-3 text-primary-foreground/40 text-sm leading-relaxed">
+                  <li key={i} className="flex items-start gap-3 text-primary-foreground/85 text-base leading-relaxed">
                     <span className="w-1 h-1 bg-accent/50 rounded-full mt-2 flex-shrink-0" />
                     {t(role.en, role.zh)}
                   </li>
@@ -126,8 +126,8 @@ const Founder = () => {
               <div className="space-y-5">
                 {milestones.map((m, i) => (
                   <div key={i} className="border-l border-primary-foreground/10 pl-5">
-                    {m.year && <p className="text-accent/60 text-xs uppercase tracking-widest font-medium mb-1">{m.year}</p>}
-                    <p className="text-primary-foreground/40 text-sm leading-relaxed">{t(m.en, m.zh)}</p>
+                    {m.year && <p className="text-accent text-base st font-medium mb-1">{m.year}</p>}
+                    <p className="text-primary-foreground/85 text-base leading-relaxed">{t(m.en, m.zh)}</p>
                   </div>
                 ))}
               </div>
@@ -136,10 +136,10 @@ const Founder = () => {
 
           {/* Links */}
           <div className="mt-16 flex flex-wrap gap-8">
-            <Link to="/community" className="inline-flex items-center gap-2 text-accent/70 text-[13px] font-medium tracking-[0.1em] uppercase hover:gap-3 hover:text-accent transition-all">
+            <Link to="/community" className="inline-flex items-center gap-2 text-accent/70 text-base font-medium hover:gap-3 hover:text-accent transition-all">
               {t("Explore Community & Culture", "探索文化社區")} <ArrowRight size={14} />
             </Link>
-            <Link to="/about" className="inline-flex items-center gap-2 text-accent/70 text-[13px] font-medium tracking-[0.1em] uppercase hover:gap-3 hover:text-accent transition-all">
+            <Link to="/about" className="inline-flex items-center gap-2 text-accent/70 text-base font-medium hover:gap-3 hover:text-accent transition-all">
               {t("About HSIN HSIN", "關於欣欣")} <ArrowRight size={14} />
             </Link>
           </div>

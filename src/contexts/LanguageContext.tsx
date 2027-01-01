@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 
 type Language = "en" | "zh";
 
@@ -12,6 +12,10 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [lang, setLang] = useState<Language>("en");
+  useEffect(() => {
+    document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+    document.documentElement.dataset.lang = lang;
+  }, [lang]);
   const t = (en: string, zh: string) => (lang === "en" ? en : zh);
   return (
     <LanguageContext.Provider value={{ lang, setLang, t }}>

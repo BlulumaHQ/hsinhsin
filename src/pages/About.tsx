@@ -49,7 +49,7 @@ const About = () => {
                 {t("Heritage, Vision, and Purpose", "傳承、願景與使命")}
               </h2>
               <div className="divider-accent mb-8" />
-              <div className="space-y-5 text-muted-foreground leading-[1.8] text-[15px]">
+              <div className="space-y-5 text-muted-foreground leading-[1.8] text-[17px]">
                 <p>
                   {t(
                     "Founded in Vancouver, Canada in 1995, HSIN HSIN is a diversified family enterprise group spanning art craftsmanship, cultural education, event planning, lifestyle retail, and digital brand strategy. Guided by the values of professionalism, innovation, and long-term stewardship, the group continues to evolve across generations while remaining rooted in community, culture, and quality.",
@@ -79,7 +79,7 @@ const About = () => {
                 <button onClick={() => { navigate("/founder"); window.scrollTo(0, 0); }} className="btn-primary">
                   {t("Our Story", "我們的故事")}
                 </button>
-                <Link to="/companies" className="inline-flex items-center gap-2 text-accent text-[13px] font-medium tracking-[0.1em] uppercase hover:gap-3 transition-all mt-3">
+                <Link to="/companies" className="inline-flex items-center gap-2 text-accent text-base font-medium hover:gap-3 transition-all mt-3">
                   {t("Explore Our Companies", "探索旗下企業")} <ArrowRight size={14} />
                 </Link>
               </div>
@@ -102,12 +102,12 @@ const About = () => {
             {timelineItems.map((item, i) => (
               <div key={i} className="border-l md:border-l-0 md:border-t border-primary-foreground/10 pl-6 md:pl-0 md:pt-8 pb-8 md:pb-0 md:pr-8">
                 <p className="text-accent text-2xl md:text-3xl font-display mb-3">{item.year}</p>
-                <p className="text-primary-foreground/45 text-sm leading-relaxed">{t(item.en, item.zh)}</p>
+                <p className="text-primary-foreground/85 text-base leading-relaxed">{t(item.en, item.zh)}</p>
               </div>
             ))}
           </div>
           <div className="mt-16">
-            <Link to="/insights" className="inline-flex items-center gap-2 text-accent/70 text-[13px] font-medium tracking-[0.1em] uppercase hover:gap-3 hover:text-accent transition-all">
+            <Link to="/insights" className="inline-flex items-center gap-2 text-accent/70 text-base font-medium hover:gap-3 hover:text-accent transition-all">
               {t("Read our insights on craftsmanship and culture", "閱讀工藝與文化觀點")} <ArrowRight size={14} />
             </Link>
           </div>

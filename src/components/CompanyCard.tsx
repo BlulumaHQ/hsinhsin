@@ -16,7 +16,7 @@ const CompanyCard = ({ company }: CompanyCardProps) => {
     <Link to={to}>
       <article className="bg-card border border-border rounded-lg overflow-hidden hover:shadow-lg transition-shadow duration-300 flex flex-col h-full group">
         <div className="px-6 pt-5 pb-1">
-          <p className="text-accent text-[11px] uppercase tracking-[0.2em] font-semibold">
+          <p className="text-accent text-base font-semibold">
             {t(company.categoryEn, company.categoryZh)}
           </p>
         </div>
@@ -33,10 +33,10 @@ const CompanyCard = ({ company }: CompanyCardProps) => {
           />
         </div>
         <div className="px-6 pb-6 flex flex-col flex-1">
-          <p className="text-muted-foreground text-sm leading-relaxed flex-1">
+          <p className="text-muted-foreground text-base leading-relaxed flex-1">
             {t(company.descEn, company.descZh)}
           </p>
-          <div className="mt-4 flex items-center gap-1 text-accent text-sm font-medium group-hover:gap-2 transition-all">
+          <div className="mt-4 flex items-center gap-1 text-accent text-base font-medium group-hover:gap-2 transition-all">
             {company.ctaLabelEn ? (
               <>{t(company.ctaLabelEn, company.ctaLabelZh || company.ctaLabelEn)} <ArrowRight size={14} /></>
             ) : (

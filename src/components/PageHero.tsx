@@ -19,7 +19,7 @@ const PageHero = ({ title, subtitle }: PageHeroProps) => {
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-3 text-primary-foreground/50 text-sm md:text-base max-w-xl font-light tracking-wide">
+          <p className="mt-3 text-primary-foreground/85 text-base md:text-base max-w-xl ">
             {subtitle}
           </p>
         )}

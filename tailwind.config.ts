@@ -14,11 +14,14 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Outfit", "Noto Sans TC", "sans-serif"],
-        display: ["Cormorant Garamond", "serif"],
+        sans: ["Mona Sans", "Noto Sans TC", "sans-serif"],
+        display: ["Petrona", "LXGW WenKai TC", "serif"],
         chinese: ["Noto Sans TC", "sans-serif"],
       },
       colors: {
+        cotton: { DEFAULT: "#F4F3EF" }, cotton2: "#E9E7E0", line: "#D3CFC4",
+        indigo: { DEFAULT: "#172038" }, night: "#0F1526", ink: "#1C2133", slate: { DEFAULT: "#4A5068" }, mist: "#B9BFD0",
+        bronze: { DEFAULT: "#A77D52", d: "#7A5631", l: "#D7AE80" }, madder: "#A8432F",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

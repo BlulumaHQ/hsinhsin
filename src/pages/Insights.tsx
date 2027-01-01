@@ -123,10 +123,10 @@ const Insights = () => {
                   {t(article.titleEn, article.titleZh)}
                 </h2>
                 <div className="divider-accent mb-6" />
-                <p className="text-muted-foreground leading-[1.8] text-[15px] mb-6 line-clamp-6">
+                <p className="text-muted-foreground leading-[1.8] text-[17px] mb-6 line-clamp-6">
                   {t(article.contentEn, article.contentZh)}
                 </p>
-                <Link to={article.linkTo} className="inline-flex items-center gap-2 text-accent text-[12px] font-medium tracking-[0.1em] uppercase hover:gap-3 transition-all">
+                <Link to={article.linkTo} className="inline-flex items-center gap-2 text-accent text-base font-medium hover:gap-3 transition-all">
                   {t(article.linkText, article.linkTextZh)} <ArrowRight size={13} />
                 </Link>
               </div>

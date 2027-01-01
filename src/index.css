@@ -2,12 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@200;300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap');
 
 @layer base {
   :root {
-    --background: 40 8% 97%;
-    --foreground: 30 8% 15%;
+    --background: 48 18% 95%;
+    --foreground: 227 29% 15%;
 
     --card: 40 10% 99%;
     --card-foreground: 30 8% 15%;
@@ -15,32 +14,32 @@
     --popover: 40 10% 99%;
     --popover-foreground: 30 8% 15%;
 
-    --primary: 30 8% 15%;
-    --primary-foreground: 38 20% 95%;
+    --primary: 224 42% 15%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 35 12% 93%;
-    --secondary-foreground: 30 8% 15%;
+    --secondary: 47 17% 90%;
+    --secondary-foreground: 227 29% 15%;
 
-    --muted: 35 10% 92%;
-    --muted-foreground: 28 10% 42%;
+    --muted: 47 17% 90%;
+    --muted-foreground: 228 17% 30%;
 
-    --accent: 22 22% 42%;
-    --accent-foreground: 40 8% 97%;
+    --accent: 30 43% 34%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 35 12% 88%;
-    --input: 35 12% 88%;
-    --ring: 30 8% 15%;
+    --border: 44 15% 80%;
+    --input: 44 15% 80%;
+    --ring: 30 43% 34%;
 
     --radius: 0.25rem;
 
-    --warm: 22 22% 42%;
-    --warm-light: 22 18% 58%;
-    --warm-dark: 22 28% 32%;
-    --earth: 30 8% 15%;
-    --earth-light: 30 8% 28%;
+    --warm: 30 43% 34%;
+    --warm-light: 32 52% 67%;
+    --warm-dark: 32 61% 75%;
+    --earth: 224 42% 15%;
+    --earth-light: 224 42% 10%;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -62,28 +61,19 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
 
-  h1, h2, h3, h4 {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 500;
-  }
+  h1, h2, h3, h4 { font-family: 'Petrona', 'LXGW WenKai TC', serif; font-weight: 500; letter-spacing: -0.012em; line-height: 1.06; text-wrap: balance; }
+  [data-lang="zh"] :is(h1, h2, h3, h4) { font-family: 'LXGW WenKai TC', serif; font-weight: 700; letter-spacing: 0.04em; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
+  p { text-wrap: pretty; }
+  /* on navy bands the accent is the light bronze */
+  .bg-primary { --accent: 32 52% 67%; --accent-foreground: 225 43% 10%; }
 }
 
 @layer components {
-  .hero-slide-overlay {
-    /* Lighter overlay (Dec 2026): only darken the text side so photos stay bright */
-    background: linear-gradient(
-      90deg,
-      rgba(20, 22, 28, 0.68) 0%,
-      rgba(20, 22, 28, 0.42) 40%,
-      rgba(20, 22, 28, 0.0) 75%
-    );
-  }
-
   .page-overlay {
     background: linear-gradient(
       180deg,
-      hsla(30, 8%, 15%, 0.88) 0%,
-      hsla(30, 8%, 15%, 0.72) 100%
+      hsla(224, 42%, 15%, 0.94) 0%,
+      hsla(224, 42%, 15%, 0.82) 100%
     );
   }
 
@@ -96,41 +86,19 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center px-8 py-3.5 bg-primary text-primary-foreground font-sans font-medium text-[13px] tracking-[0.15em] uppercase transition-all duration-300 hover:bg-earth-light;
+    @apply inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full bg-primary text-primary-foreground font-sans font-semibold text-base transition-colors duration-300 hover:bg-earth-light;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center px-8 py-3.5 border border-current font-sans font-medium text-[13px] tracking-[0.15em] uppercase transition-all duration-300;
+    @apply inline-flex items-center justify-center min-h-[52px] px-7 rounded-full border border-current font-sans font-semibold text-base transition-colors duration-300;
   }
 
   .label-accent {
-    @apply text-accent text-[11px] uppercase tracking-[0.3em] font-sans font-semibold;
+    @apply text-accent text-base font-sans font-semibold;
   }
 
   .divider-accent {
     @apply w-12 h-[1.5px] bg-accent;
-  }
-
-  @keyframes kenburns-1 {
-    0% { transform: scale(1) translate(0, 0); }
-    100% { transform: scale(1.12) translate(-1.5%, -0.5%); }
-  }
-  @keyframes kenburns-2 {
-    0% { transform: scale(1.02) translate(0.5%, 0); }
-    100% { transform: scale(1.14) translate(-0.5%, -1.5%); }
-  }
-  @keyframes kenburns-3 {
-    0% { transform: scale(1) translate(-0.5%, 0.5%); }
-    100% { transform: scale(1.1) translate(0.5%, -0.5%); }
-  }
-  .animate-kenburns-1 {
-    animation: kenburns-1 14s ease-in-out infinite alternate;
-  }
-  .animate-kenburns-2 {
-    animation: kenburns-2 16s ease-in-out infinite alternate;
-  }
-  .animate-kenburns-3 {
-    animation: kenburns-3 15s ease-in-out infinite alternate;
   }
 
   @keyframes fade-up {
@@ -141,3 +109,58 @@
     animation: fade-up 0.8s ease-out forwards;
   }
 }
+
+/* ── Homepage, header and footer (Jan 2027 design) ── */
+@layer components {
+.wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 20px; }
+@media (min-width: 768px) { .wrap { padding-inline: 48px; } }
+.zh { font-family: 'LXGW WenKai TC', serif; }
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; font-size: 16px; font-weight: 600; text-decoration: none; transition: background-color .25s, color .25s, border-color .25s, transform .35s cubic-bezier(.34,1.56,.64,1); }
+.btn:active { transform: scale(.95) !important; }
+.btn-bronze { background: #D7AE80; color: #0F1526; }
+.btn-bronze:hover { background: #E6C59F; }
+.btn-indigo { background: #172038; color: #fff; }
+.btn-indigo:hover { background: #0F1526; }
+.btn-line-l { border: 1.5px solid rgba(255,255,255,.5); color: #fff; }
+.btn-line-l:hover { border-color: #D7AE80; color: #D7AE80; }
+.btn-line { border: 1.5px solid #1C2133; color: #1C2133; }
+.btn-line:hover { background: #1C2133; color: #fff; }
+.ulink { font-weight: 600; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100%/100% 1.5px no-repeat; padding-bottom: 2px; transition: background-size .4s; }
+.ulink:hover { background-size: 0% 1.5px; background-position: 100% 100%; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* The client's mark (four bars) as a bullet */
+.mark-li { position: relative; padding-left: 30px; }
+.mark-li::before { content: ""; position: absolute; left: 0; top: .32em; width: 16px; height: 18px; background: currentColor; -webkit-mask: url(/images/mark.svg) center/contain no-repeat; mask: url(/images/mark.svg) center/contain no-repeat; color: #A77D52; }
+/* Mark pattern, tinted by the element's colour */
+.mark-pattern { background-color: currentColor; -webkit-mask: url(/images/mark.svg) 0 0/64px 72px space; mask: url(/images/mark.svg) 0 0/64px 72px space; }
+}
+
+/* Header logo: parts of the real logo, animated on load and on hover */
+.lg { display: block; height: 100%; width: auto; overflow: visible; }
+.lg .bar { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); animation: lg-bar .6s cubic-bezier(.2,.8,.2,1) forwards; }
+.lg .bar:nth-of-type(1) { animation-delay: .2s; } .lg .bar:nth-of-type(2) { animation-delay: .3s; } .lg .bar:nth-of-type(3) { animation-delay: .4s; } .lg .bar:nth-of-type(4) { animation-delay: .5s; }
+.lg .word { clip-path: inset(0 100% 0 0); animation: lg-wipe .6s ease-out .8s forwards; }
+.lg .zhw { opacity: 0; transform: translateX(-12px); animation: lg-in .6s ease-out 1s forwards; }
+@keyframes lg-bar { to { transform: scaleY(1); } }
+@keyframes lg-wipe { to { clip-path: inset(0 0 0 0); } }
+@keyframes lg-in { to { opacity: 1; transform: none; } }
+a:hover .lg .bar { animation: lg-pluck .7s cubic-bezier(.3,1.6,.5,1) forwards; transform: scaleY(1); }
+a:hover .lg .bar:nth-of-type(2) { animation-delay: .06s; } a:hover .lg .bar:nth-of-type(3) { animation-delay: .12s; } a:hover .lg .bar:nth-of-type(4) { animation-delay: .18s; }
+@keyframes lg-pluck { 0% { transform: scaleY(1); } 30% { transform: scaleY(.9); } 100% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .lg .bar, .lg .word, .lg .zhw { animation: none !important; transform: none !important; clip-path: none !important; opacity: 1 !important; }
+}
+
+/* Hero: three brands side by side. The one under the cursor opens; the page itself never moves. */
+.trio { display: grid; grid-template-columns: var(--cols, 2fr 1fr 1fr); transition: grid-template-columns .7s cubic-bezier(.3,.8,.2,1); }
+.trio-p { position: relative; display: flex; align-items: flex-end; overflow: hidden; min-width: 0; color: #fff; text-decoration: none; }
+.trio-p + .trio-p { border-left: 1px solid #D7AE80; }
+.trio-p > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.trio-p::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(15,21,38,.94) 2%, rgba(15,21,38,.5) 34%, rgba(15,21,38,0) 62%); }
+.trio-t { position: relative; z-index: 1; padding: 0 20px 26px; width: 100%; }
+.trio-t b { display: block; font: 500 clamp(26px, 2.35vw, 42px)/1.05 'Petrona', 'LXGW WenKai TC', serif; letter-spacing: -.015em; white-space: nowrap; }
+[data-lang="zh"] .trio-t b { font-family: 'LXGW WenKai TC', serif; font-weight: 700; letter-spacing: .03em; font-size: clamp(25px, 2.2vw, 38px); }
+.trio-t span { display: block; margin-top: 7px; font-size: 17px; color: #E9DCCB; line-height: 1.35; }
+@media (max-width: 1023px) { .trio { grid-template-columns: 1fr 1fr 1fr; } .trio-t { padding: 0 14px 18px; } .trio-t b { font-size: 26px; white-space: normal; } .trio-t span { white-space: normal; } }
+@media (max-width: 639px) { .trio { grid-template-columns: 1fr; } .trio-p { height: 132px; } .trio-p + .trio-p { border-left: 0; border-top: 1px solid #D7AE80; } .trio-p::after { background: linear-gradient(90deg, rgba(15,21,38,.92) 12%, rgba(15,21,38,.1) 88%); } .trio-t { padding: 0 20px; align-self: center; } }
