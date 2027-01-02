@@ -4,9 +4,9 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import Layout from "@/components/Layout";
 import PageHero from "@/components/PageHero";
 import SEO from "@/components/SEO";
+import { CONTACT_URL } from "@/hooks/use-contact";
 import { Mail, MapPin, ArrowRight, Loader2 } from "lucide-react";
 
-const FORMSPREE_URL = "https://formspree.io/f/mwvrklpb";
 
 const Contact = () => {
   const { t } = useLanguage();
@@ -19,7 +19,7 @@ const Contact = () => {
     e.preventDefault();
     setStatus("sending");
     try {
-      const res = await fetch(FORMSPREE_URL, {
+      const res = await fetch(CONTACT_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
